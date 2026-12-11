@@ -1,0 +1,36 @@
+{
+    "layer": "top",
+    "position": "top",
+    "position": 1920,
+    "height": 30,
+    "margin-top": 5,
+    "margin-left": 960,
+    "margin-right": 960,
+    "modules-left": ["hyprland/workspaces"],
+    "modules-center": ["clock"],
+    "modules-right": ["bluetooth", "pulseaudio", "tray"],
+
+    "hyprland/workspaces": {
+        "format": "{name}"
+    },
+    "clock": {
+        "format": "{:%a %d %b  %H:%M}"
+    },
+    "bluetooth": {
+        "format": "BT {status}",
+        "format-connected": "BT {device_alias}",
+        "tooltip-format": "{controller_alias}\t{controller_address}\n{num_connections} connected",
+        "tooltip-format-connected": "{controller_alias}\t{controller_address}\n{device_enumerate}",
+        "tooltip-format-enumerate-connected": "{device_alias}\t{device_address}",
+        "on-click": "blueman-manager"
+    },
+    "pulseaudio": {
+        "format": "VOL {volume}%",
+        "format-muted": "MUTED",
+        "on-click": "pavucontrol"
+    },
+    "icon-theme": "papirus-dark",
+    "tray": {
+        "spacing": 8
+    }
+}

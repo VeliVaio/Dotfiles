@@ -1,0 +1,62 @@
+{
+    "layer": "top",
+    "position": "top",
+    "margin-left": 960,
+    "margin-right": 960,
+    "spacing": 8,
+
+    "modules-left": ["custom/wofi"],
+    "modules-center": ["hyprland/workspaces"],
+    "modules-right": ["tray", "bluetooth", "network", "pulseaudio", "custom/btop"],
+
+    "custom/wofi": {
+        "format": "󰍜",
+        "tooltip": false,
+        "on-click": "pkill wofi || wofi --show drun"
+    },
+
+    "hyprland/workspaces": {
+        "persistent-workspaces": {
+            "*": 5
+        },
+        "format": "{icon}",
+        "format-icons": {
+            "active": "●",
+            "occupied": "○",
+            "empty": "○",
+            "default": "○"
+        },
+        "on-click": "activate"
+    },
+
+    "tray": {
+        "icon-size": 16,
+        "spacing": 10
+    },
+
+    "bluetooth": {
+        "format": "󰂯",
+        "format-connected": "󰂯 {device_alias}",
+        "format-disabled": "󰂲",
+        "on-click": "blueman-manager"
+    },
+
+    "network": {
+        "format-ethernet": "󰈀",
+        "format-wifi": "󰤨",
+        "format-disconnected": "󰤭",
+        "on-click": "nm-connection-editor"
+    },
+
+    "pulseaudio": {
+        "format": "󰕾 {volume}%",
+        "format-muted": "󰝟 mute",
+        "on-click": "pavucontrol"
+    },
+
+    "custom/btop": {
+        "format": "󰓅",
+        "tooltip": "Open btop",
+        "on-click": "cosmic-term -e btop"
+    }
+}
