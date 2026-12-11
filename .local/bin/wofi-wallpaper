@@ -1,4 +1,9 @@
 #!/usr/bin/env bash
+# Single-instance check: voorkom meerdere vensters tegelijk
+for pid in $(pgrep -f "wofi-wallpaper"); do
+  [ "$pid" != "$$" ] && exit 0
+done
+
 WALL_DIR="$HOME/Pictures/Wallpapers"
 CACHE_FILE="$HOME/.cache/current_wallpaper"
 
