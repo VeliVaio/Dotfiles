@@ -1,48 +1,53 @@
 * {
-font-family: "JetBrainsMono Nerd Font", "JetBrainsMono NF", monospace;
-font-size: 13px;
+    border: none;
+    border-radius: 0;
+    font-family: "JetBrainsMono Nerd Font", monospace;
+    font-size: 12px;
+    min-height: 0;
 }
 
 window#waybar {
-background-color: #151515;
-color: #d0d0d0;
-border: none;
-border-radius: 10px;
-}
-
-#custom-wofi,
-#tray,
-#bluetooth,
-#network,
-#pulseaudio,
-#custom-btop {
-padding: 0 8px;
-color: #d0d0d0;
-}
-
-#custom-wofi:hover,
-#custom-btop:hover {
-color: #29e1c7;
+    background-color: rgba(26, 27, 38, 0.92);
+    color: #c0caf5;
+    border-bottom: 1px solid #24283b;
 }
 
 #workspaces button {
-padding: 0 6px;
-background: transparent;
-border: none;
-box-shadow: none;
-color: #d0d0d0;
+    padding: 0 4px;
+    margin: 0 1px;
+    color: #565f89;
+    background: transparent;
 }
 
-#workspaces button.empty,
-#workspaces button.empty label {
-color: #d0d0d0;
-}
-
-#workspaces button:not(.empty),
-#workspaces button:not(.empty) label,
-#workspaces button.occupied,
-#workspaces button.occupied label,
 #workspaces button.active,
-#workspaces button.active label {
-color: #29e1c7;
+#workspaces button.visible,
+#workspaces button:not(.empty) {
+    color: #7aa2f7;
+}
+
+#workspaces button.active {
+    border-bottom: 2px solid #7aa2f7;
+}
+
+#workspaces button.urgent {
+    color: #f7768e;
+}
+
+#window,
+#clock,
+#cpu,
+#memory,
+#network,
+#pulseaudio,
+#tray {
+    padding: 0 5px;
+    margin: 2px 1px;
+    background-color: #24283b;
+    color: #c0caf5;
+    border-radius: 4px;
+}
+
+#clock {
+    color: #bb9af7;
+    font-weight: bold;
 }
