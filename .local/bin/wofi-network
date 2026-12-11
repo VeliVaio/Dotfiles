@@ -9,14 +9,21 @@ else
     eth_toggle="󰈀 Ethernet verbinden ($eth_dev)"
 fi
 
+settings="󰒓 Volledige netwerkinstellingen"
 wifi_list=$(nmcli -t -f IN-USE,SSID,SECURITY dev wifi list --rescan no | awk -F: 'NF>=2 && $2!="" {mark=($1=="*"?"󰖩 ":"   "); print mark $2 " [" $3 "]"}')
-menu=$(printf "%s\n%s" "$eth_toggle" "$wifi_list" | wofi --dmenu --prompt "Netwerk")
+menu=$(printf "%s\n%s\n%s" "$eth_toggle" "$settings" "$wifi_list" | awk 'NF' | wofi --dmenu --prompt "Netwerk")
 [ -z "$menu" ] && exit 0
 
 if [[ "$menu" == *"Ethernet verbreken"* ]]; then
     nmcli dev disconnect "$eth_dev"
 elif [[ "$menu" == *"Ethernet verbinden"* ]]; then
     nmcli dev connect "$eth_dev"
+elif [[ "$menu" == *"Volledige netwerkinstellingen"* ]]; then
+    if command -v nm-connection-editor >/dev/null 2>&1; then
+        nm-connection-editor &
+    else
+        cosmic-settings network &
+    fi
 else
     ssid=$(echo "$menu" | sed -E 's/^.{3}//; s/ \[.*\]$//')
     nmcli dev wifi connect "$ssid"

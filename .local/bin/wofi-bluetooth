@@ -6,14 +6,21 @@ else
     toggle="󰂯 Bluetooth inschakelen"
 fi
 
+settings="󰒓 Volledige Bluetooth-instellingen"
 devices=$(bluetoothctl devices | sed 's/^Device //')
-menu=$(printf "%s\n%s" "$toggle" "$devices" | wofi --dmenu --prompt "Bluetooth")
+menu=$(printf "%s\n%s\n%s" "$toggle" "$settings" "$devices" | awk 'NF' | wofi --dmenu --prompt "Bluetooth")
 [ -z "$menu" ] && exit 0
 
 if [[ "$menu" == *"Bluetooth inschakelen"* ]]; then
     bluetoothctl power on
 elif [[ "$menu" == *"Bluetooth uitschakelen"* ]]; then
     bluetoothctl power off
+elif [[ "$menu" == *"Volledige Bluetooth-instellingen"* ]]; then
+    if command -v blueman-manager >/dev/null 2>&1; then
+        blueman-manager &
+    else
+        cosmic-settings bluetooth &
+    fi
 else
     mac=$(echo "$menu" | awk '{print $1}')
     connected=$(bluetoothctl info "$mac" | awk '/Connected:/ {print $2}')
