@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+eth_state=$(nmcli -t -f DEVICE,TYPE,STATE dev | awk -F: '$2=="ethernet" {print $1":"$3; exit}')
+eth_dev=$(echo "$eth_state" | cut -d: -f1)
+eth_status=$(echo "$eth_state" | cut -d: -f2)
+
+if [ "$eth_status" = "connected" ]; then
+    eth_toggle="󰈀 Ethernet verbreken ($eth_dev)"
+else
+    eth_toggle="󰈀 Ethernet verbinden ($eth_dev)"
+fi
+
+wifi_list=$(nmcli -t -f IN-USE,SSID,SECURITY dev wifi list --rescan no | awk -F: 'NF>=2 && $2!="" {mark=($1=="*"?"󰖩 ":"   "); print mark $2 " [" $3 "]"}')
+menu=$(printf "%s\n%s" "$eth_toggle" "$wifi_list" | wofi --dmenu --prompt "Netwerk")
+[ -z "$menu" ] && exit 0
+
+if [[ "$menu" == *"Ethernet verbreken"* ]]; then
+    nmcli dev disconnect "$eth_dev"
+elif [[ "$menu" == *"Ethernet verbinden"* ]]; then
+    nmcli dev connect "$eth_dev"
+else
+    ssid=$(echo "$menu" | sed -E 's/^.{3}//; s/ \[.*\]$//')
+    nmcli dev wifi connect "$ssid"
+fi

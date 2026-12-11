@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+power_state=$(bluetoothctl show | awk '/Powered:/ {print $2}')
+if [ "$power_state" = "yes" ]; then
+    toggle="󰂲 Bluetooth uitschakelen"
+else
+    toggle="󰂯 Bluetooth inschakelen"
+fi
+
+devices=$(bluetoothctl devices | sed 's/^Device //')
+menu=$(printf "%s\n%s" "$toggle" "$devices" | wofi --dmenu --prompt "Bluetooth")
+[ -z "$menu" ] && exit 0
+
+if [[ "$menu" == *"Bluetooth inschakelen"* ]]; then
+    bluetoothctl power on
+elif [[ "$menu" == *"Bluetooth uitschakelen"* ]]; then
+    bluetoothctl power off
+else
+    mac=$(echo "$menu" | awk '{print $1}')
+    connected=$(bluetoothctl info "$mac" | awk '/Connected:/ {print $2}')
+    if [ "$connected" = "yes" ]; then
+        bluetoothctl disconnect "$mac"
+    else
+        bluetoothctl connect "$mac"
+    fi
+fi
