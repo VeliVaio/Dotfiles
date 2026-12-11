@@ -29,3 +29,13 @@ df-push() {
 df-pull() {
   git -C "$HOME/Dotfiles" pull --rebase --autostash
 }
+
+# Automatisch ssh-agent starten en sleutel 0610 laden
+if [ -z "$SSH_AUTH_SOCK" ]; then
+    eval "$(ssh-agent -s)" > /dev/null
+fi
+ssh-add -l 2>/dev/null | grep -q "0610" || ssh-add ~/.ssh/0610 2>/dev/null
+
+alias df-cd='cd ~/Dotfiles'
+alias df-status='git -C ~/Dotfiles status'
+alias df-diff='git -C ~/Dotfiles diff'
