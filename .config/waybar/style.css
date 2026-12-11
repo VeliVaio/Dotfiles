@@ -2,7 +2,7 @@
     border: none;
     border-radius: 0;
     font-family: "JetBrainsMono Nerd Font", monospace;
-    font-size: 12px;
+    font-size: 11px;
     min-height: 0;
 }
 
@@ -40,7 +40,7 @@ window#waybar {
 #network,
 #pulseaudio,
 #tray {
-    padding: 0 5px;
+    padding: 0 4px;
     margin: 2px 1px;
     background-color: #24283b;
     color: #c0caf5;
@@ -50,4 +50,16 @@ window#waybar {
 #clock {
     color: #bb9af7;
     font-weight: bold;
+    margin-right: 4px;
+}
+
+#workspaces button:hover {
+    background: transparent;
+    box-shadow: none;
+    border-bottom: none;
+    color: #c0caf5;
+}
+
+#workspaces button.active:hover {
+    border-bottom: 2px solid #7aa2f7;
 }

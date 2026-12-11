@@ -2,8 +2,8 @@
     "layer": "top",
     "position": "top",
     "margin-top": 10,
-    "margin-left": 960,
-    "margin-right": 960,
+    "margin-left": 1050,
+    "margin-right": 1050,
     "spacing": 3,
     "modules-left": [
         "custom/wofi"
