@@ -1,4 +1,10 @@
 #!/usr/bin/env bash
+# Toggle: sluit Wofi als er al een instantie draait
+if pgrep -x wofi >/dev/null; then
+    pkill -x wofi
+    exit 0
+fi
+
 # Single-instance check: voorkom meerdere vensters tegelijk
 for pid in $(pgrep -f "wofi-wallpaper"); do
   [ "$pid" != "$$" ] && exit 0

@@ -1,4 +1,9 @@
 #!/usr/bin/env bash
+if pgrep -x wofi >/dev/null; then
+    pkill -x wofi
+    exit 0
+fi
+
 power_state=$(bluetoothctl show | awk '/Powered:/ {print $2}')
 if [ "$power_state" = "yes" ]; then
     toggle="󰂲 Bluetooth uitschakelen"
