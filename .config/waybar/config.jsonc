@@ -1,10 +1,11 @@
 {
     "layer": "top",
     "position": "top",
+    "height": 30,
     "margin-top": 10,
     "margin-left": 1050,
     "margin-right": 1050,
-    "spacing": 3,
+    "spacing": 0,
     "modules-left": [
         "custom/wofi"
     ],
