@@ -6,7 +6,7 @@ if pgrep -x wofi >/dev/null; then
 fi
 
 # Single-instance check: voorkom meerdere vensters tegelijk
-for pid in $(pgrep -f "wofi-wallpaper"); do
+for pid in $(pgrep -fx "/home/vaio/.local/bin/wofi-wallpaper"); do
   [ "$pid" != "$$" ] && exit 0
 done
 
@@ -16,8 +16,7 @@ CACHE_FILE="$HOME/.cache/current_wallpaper"
 set_wallpaper() {
     local img="$1"
     [ -f "$img" ] || exit 1
-    hyprctl hyprpaper unload all >/dev/null 2>&1
-    hyprctl hyprpaper preload "$img" >/dev/null 2>&1
+    pgrep -x hyprpaper >/dev/null || { hyprpaper >/dev/null 2>&1 & sleep 0.3; }
     hyprctl hyprpaper wallpaper ",$img" >/dev/null 2>&1
     echo "$img" > "$CACHE_FILE"
 }
