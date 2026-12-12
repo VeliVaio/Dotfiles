@@ -35,7 +35,7 @@ else
         echo "Geen wallpapers gevonden in $WALL_DIR" >&2
         exit 1
     fi
-    choice=$(printf " Willekeurige wallpaper\n%s" "$list" | awk 'NF' | wofi --dmenu --prompt "Wallpaper")
+    choice=$(printf " Willekeurige wallpaper\n%s" "$list" | awk 'NF' | wofi --dmenu --style ~/.config/wofi/style.css --prompt "Wallpaper")
     [ -z "$choice" ] && exit 0
     if [[ "$choice" == *"Willekeurige wallpaper"* ]]; then
         chosen=$(find "$WALL_DIR" -maxdepth 1 -type f \( -iname "*.jpg" -o -iname "*.jpeg" -o -iname "*.png" -o -iname "*.webp" \) | shuf -n 1)
