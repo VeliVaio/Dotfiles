@@ -94,3 +94,12 @@ window#waybar {
 #workspaces button {
     font-size: 16px;
 }
+
+#workspaces button,
+#workspaces button.active,
+#workspaces button:hover,
+#workspaces button.active:hover {
+    font-size: 20px;
+    border-bottom: none;
+    box-shadow: none;
+}
