@@ -115,3 +115,20 @@ if ! shopt -oq posix; then
     . /etc/bash_completion
   fi
 fi
+
+ytm() { nohup flatpak run com.google.Chrome --app=https://music.youtube.com >/dev/null 2>&1 & }
+export PATH="$HOME/.local/bin:$PATH"
+
+### Tokyo Night Git PS1
+__git_ps1_tn() {
+  local branch
+  branch=$(git symbolic-ref --short HEAD 2>/dev/null || git rev-parse --short HEAD 2>/dev/null)
+  [ -z "$branch" ] && return
+  if [ -n "$(git status --porcelain 2>/dev/null)" ]; then
+    printf ' \033[38;2;224;175;104mgit:(%s ✗)\033[00m' "$branch"
+  else
+    printf ' \033[38;2;158;206;106mgit:(%s ✓)\033[00m' "$branch"
+  fi
+}
+
+PS1='\[\e]0;\u@\h: \w\a\]${debian_chroot:+($debian_chroot)}\[\033[38;2;122;162;247m\]\u@\h\[\033[38;2;86;95;137m\]:\[\033[38;2;125;207;255m\]\w\[\033[00m\]$(__git_ps1_tn) \[\033[38;2;187;154;247m\]\$\[\033[00m\] '
