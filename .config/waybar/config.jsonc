@@ -3,8 +3,8 @@
     "position": "top",
     "height": 30,
     "margin-top": 10,
-    "margin-left": 960,
-    "margin-right": 960,
+    "margin-left": 977,
+    "margin-right": 977,
     "spacing": 0,
     "modules-left": [
         "custom/wofi"

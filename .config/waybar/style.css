@@ -100,3 +100,8 @@ window#waybar {
 .modules-right #custom-btop {
     padding-right: 6px;
 }
+
+/* Semi-transparante achtergrond voor Waybar */
+window#waybar {
+    background: rgba(26, 27, 38, 0.72);
+}
