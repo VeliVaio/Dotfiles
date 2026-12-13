@@ -105,3 +105,16 @@ window#waybar {
 window#waybar {
     background: rgba(26, 27, 38, 0.72);
 }
+
+#custom-power,
+.modules-right #custom-power {
+    color: #f7768e;
+    padding: 0 12px 0 8px;
+    font-family: "JetBrainsMono Nerd Font", monospace;
+    font-size: 16px;
+}
+
+#custom-power:hover,
+.modules-right #custom-power:hover {
+    color: #ff9e64;
+}
