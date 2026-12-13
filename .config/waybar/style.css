@@ -82,3 +82,15 @@ window#waybar {
 .modules-right #custom-btop {
     padding-right: 6px;
 }
+
+.modules-right #bluetooth,
+.modules-right #network,
+.modules-right #pulseaudio,
+.modules-right #custom-btop {
+    font-size: 16px;
+}
+
+#custom-wofi,
+#workspaces button {
+    font-size: 16px;
+}
