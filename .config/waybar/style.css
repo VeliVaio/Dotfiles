@@ -41,13 +41,13 @@ window#waybar {
 /* In gebruik maar niet actief */
 #workspaces button:not(.empty),
 #workspaces button:not(.empty) label {
-    color: #7dcfff;
+    color: #7aa2f7;
 }
 
 /* In gebruik en actief (feller) */
 #workspaces button.active,
 #workspaces button.active label {
-    color: #7aa2f7;
+    color: #2ac3de;
     border-bottom: none;
     box-shadow: none;
 }
