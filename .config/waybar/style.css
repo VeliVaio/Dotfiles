@@ -32,9 +32,21 @@ window#waybar {
     box-shadow: none;
 }
 
+/* Niet in gebruik en leeg */
+#workspaces button.empty,
+#workspaces button.empty label {
+    color: #565f89;
+}
+
+/* In gebruik maar niet actief */
+#workspaces button:not(.empty),
+#workspaces button:not(.empty) label {
+    color: #7dcfff;
+}
+
+/* In gebruik en actief (feller) */
 #workspaces button.active,
-#workspaces button.visible,
-#workspaces button:not(.empty) {
+#workspaces button.active label {
     color: #7aa2f7;
     border-bottom: none;
     box-shadow: none;
