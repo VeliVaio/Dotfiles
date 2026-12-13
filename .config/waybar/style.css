@@ -21,36 +21,35 @@ window#waybar {
     margin-right: 10px;
 }
 
-#workspaces button {
+#workspaces button,
+#workspaces button label {
     padding: 0 5px;
     margin: 0 2px;
-    color: #565f89;
+    font-size: 16px;
+    color: #a9b1d6;
     background: transparent;
+    border-bottom: none;
+    box-shadow: none;
 }
 
 #workspaces button.active,
 #workspaces button.visible,
 #workspaces button:not(.empty) {
     color: #7aa2f7;
-}
-
-#workspaces button.active {
-    border-bottom: 2px solid #7aa2f7;
+    border-bottom: none;
+    box-shadow: none;
 }
 
 #workspaces button.urgent {
     color: #f7768e;
 }
 
-#workspaces button:hover {
+#workspaces button:hover,
+#workspaces button.active:hover {
     background: transparent;
     box-shadow: none;
     border-bottom: none;
     color: #c0caf5;
-}
-
-#workspaces button.active:hover {
-    border-bottom: 2px solid #7aa2f7;
 }
 
 #custom-wofi,
@@ -66,8 +65,8 @@ window#waybar {
     border-radius: 4px;
 }
 
-#custom-btop {
-    padding-right: 10px;
+#custom-wofi {
+    font-size: 16px;
 }
 
 .modules-right #bluetooth,
@@ -79,10 +78,6 @@ window#waybar {
     margin: 0;
 }
 
-.modules-right #custom-btop {
-    padding-right: 6px;
-}
-
 .modules-right #bluetooth,
 .modules-right #network,
 .modules-right #pulseaudio,
@@ -90,16 +85,6 @@ window#waybar {
     font-size: 16px;
 }
 
-#custom-wofi,
-#workspaces button {
-    font-size: 16px;
-}
-
-#workspaces button,
-#workspaces button.active,
-#workspaces button:hover,
-#workspaces button.active:hover {
-    font-size: 20px;
-    border-bottom: none;
-    box-shadow: none;
+.modules-right #custom-btop {
+    padding-right: 6px;
 }
