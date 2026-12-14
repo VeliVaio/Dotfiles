@@ -107,3 +107,23 @@ window#waybar {
     color: #f7768e;
     padding-right: 10px;
 }
+
+/* System Tray - Tokyo Night */
+#tray {
+    background-color: #24283b;
+    color: #c0caf5;
+    border: 1px solid #414868;
+    border-radius: 10px;
+    padding: 0 10px;
+    margin: 4px 4px;
+}
+
+#tray > .passive {
+    -gtk-icon-effect: dim;
+}
+
+#tray > .needs-attention {
+    -gtk-icon-effect: highlight;
+    background-color: #f7768e;
+    border-radius: 6px;
+}
