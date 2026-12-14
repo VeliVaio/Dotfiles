@@ -20,7 +20,7 @@ echo "==> Essentiële pakketten installeren..."
 sudo apt update
 sudo apt install -y \
     eza bat ripgrep fd-find zoxide fzf \
-    mako-notifier hyprlock hypridle \
+    mako-notifier libnotify-bin hyprlock hypridle \
     grim slurp wl-clipboard cliphist \
     pavucontrol blueman network-manager-gnome
 
