@@ -131,4 +131,8 @@ __git_ps1_tn() {
   fi
 }
 
-PS1='\[\e]0;\u@\h: \w\a\]${debian_chroot:+($debian_chroot)}\[\033[38;2;122;162;247m\]\u@\h\[\033[38;2;86;95;137m\]:\[\033[38;2;125;207;255m\]\w\[\033[00m\]$(__git_ps1_tn) \[\033[38;2;187;154;247m\]\$\[\033[00m\] '
+PS1='\[\e]0;\u@\h: \w\a\]${debian_chroot:+($debian_chroot)}\[\033[38;2;122;162;247m\]\u@\h\[\033[38;2;86;95;137m\]:\[\033[38;2;125;207;255m\]\w\[\033[00m\]$(__git_ps1_tn) \[\033[38;2;187;154;247m\]❯\[\033[00m\] '
+
+### History search met pijltjestoetsen
+bind '"\e[A": history-search-backward'
+bind '"\e[B": history-search-forward'
