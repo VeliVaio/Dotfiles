@@ -136,3 +136,17 @@ __ps1_end_cap() {
 }
 
 PS1='\[\e]0;veli@vaio: \w\a\]\n\[\033[38;2;122;162;247m\]╭─\[\033[38;2;122;162;247m\]\[\033[48;2;122;162;247;38;2;26;27;38m\] veli@vaio \[\033[48;2;65;72;104;38;2;122;162;247m\]\[\033[48;2;65;72;104;38;2;192;202;245m\] \w \[\033[0m\]$(__ps1_end_cap)$(__git_ps1_tn)\n\[\033[38;2;122;162;247m\]╰─❯\[\033[0m\] '
+
+# Snelle map-navigatie zonder 'cd' te typen
+shopt -s autocd
+
+alias ..='cd ..'
+alias ...='cd ../..'
+alias ....='cd ../../..'
+alias ~='cd ~'
+alias -- -='cd -'
+
+# eza aliassen (ls, ll, lt)
+alias ls='eza --icons --group-directories-first'
+alias ll='eza -la --icons --group-directories-first --git'
+alias lt='eza --tree --level=2 --icons'
