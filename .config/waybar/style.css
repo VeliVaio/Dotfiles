@@ -23,8 +23,8 @@ window#waybar {
 
 #workspaces button,
 #workspaces button label {
-    padding: 0 5px;
-    margin: 0 2px;
+    padding: 0 1px;
+    margin: 0;
     font-size: 16px;
     color: #a9b1d6;
     background: transparent;
