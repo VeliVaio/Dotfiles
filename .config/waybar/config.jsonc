@@ -76,6 +76,6 @@
     "custom/power": {
         "format": "\uf011",
         "tooltip": false,
-        "on-click": "if pgrep -x wofi >/dev/null; then pkill -x wofi; else choice=$(printf \"\udb80\udf43 Logout\\n\udb81\udf09 Reboot\\n\udb81\udc25 Shutdown\" | wofi --dmenu --width 220 --height 175 --prompt \"Power\"); case \"$choice\" in *Logout*) hyprctl dispatch exit ;; *Reboot*) systemctl reboot ;; *Shutdown*) systemctl poweroff ;; esac; fi"
+        "on-click": "/home/vaio/.local/bin/waybar-power"
     }
 }
