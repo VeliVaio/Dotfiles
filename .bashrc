@@ -162,3 +162,7 @@ sysup() {
     sudo apt update && sudo apt upgrade -y && sudo apt autoremove -y
     command -v flatpak >/dev/null && flatpak update -y
 }
+
+vfetch() {
+    python3 "$HOME/Projects/vfetch/vfetch.py" "$@"
+}
