@@ -1,120 +1,110 @@
 * {
+    font-family: "JetBrainsMono Nerd Font", "Symbols Nerd Font", monospace;
+    font-size: 13px;
+    font-weight: bold;
     border: none;
     border-radius: 0;
-    font-family: "JetBrainsMono Nerd Font", monospace;
-    font-size: 11px;
     min-height: 0;
 }
 
 window#waybar {
     background-color: rgba(26, 27, 38, 0.92);
     color: #c0caf5;
-    border-bottom: 1px solid #24283b;
-    padding: 0 10px;
-}
-
-.modules-left {
-    margin-left: 8px;
-}
-
-.modules-right {
-    margin-right: 10px;
-}
-
-#workspaces button,
-#workspaces button label {
-    padding: 0 1px;
-    margin: 0;
-    font-size: 16px;
-    color: #a9b1d6;
-    background: transparent;
-    border-bottom: none;
-    box-shadow: none;
-}
-
-/* Niet in gebruik en leeg */
-#workspaces button.empty,
-#workspaces button.empty label {
-    color: #565f89;
-}
-
-/* In gebruik maar niet actief */
-#workspaces button:not(.empty),
-#workspaces button:not(.empty) label {
-    color: #7aa2f7;
-}
-
-/* In gebruik en actief (feller) */
-#workspaces button.active,
-#workspaces button.active label {
-    color: #2ac3de;
-    border-bottom: none;
-    box-shadow: none;
-}
-
-#workspaces button.urgent {
-    color: #f7768e;
-}
-
-#workspaces button:hover,
-#workspaces button.active:hover {
-    background: transparent;
-    box-shadow: none;
-    border-bottom: none;
-    color: #c0caf5;
+    border: 1px solid #414868;
+    border-radius: 10px;
 }
 
 #custom-wofi,
+#workspaces,
+#tray,
 #bluetooth,
 #network,
 #pulseaudio,
 #custom-btop,
-#tray {
-    padding: 0 8px;
-    margin: 2px 3px;
+#custom-power {
+    padding: 0 12px;
+    margin: 3px 2px;
+    border-radius: 7px;
     background-color: transparent;
     color: #c0caf5;
-    border-radius: 4px;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+#custom-wofi:hover,
+#bluetooth:hover,
+#network:hover,
+#pulseaudio:hover,
+#custom-btop:hover,
+#custom-power:hover {
+    background-color: #292e42;
 }
 
 #custom-wofi {
-    font-size: 16px;
+    color: #7aa2f7;
+    padding-left: 14px;
 }
 
-.modules-right #bluetooth,
-.modules-right #network,
-.modules-right #pulseaudio,
-.modules-right #custom-btop,
-.modules-right #tray {
+#workspaces button {
     padding: 0 5px;
-    margin: 0;
+    color: #565f89;
+    background: transparent;
 }
 
-.modules-right #bluetooth,
-.modules-right #network,
-.modules-right #pulseaudio,
-.modules-right #custom-btop {
-    font-size: 16px;
+#workspaces button.occupied {
+    color: #a9b1d6;
 }
 
-.modules-right #custom-btop {
-    padding-right: 6px;
+#workspaces button.active {
+    color: #7aa2f7;
 }
 
-/* Semi-transparante achtergrond voor Waybar */
-window#waybar {
-    background: rgba(26, 27, 38, 0.72);
+#workspaces button:hover {
+    color: #c0caf5;
+    background: #292e42;
+    border-radius: 6px;
 }
 
-#custom-power,
-.modules-right #custom-power {
+#bluetooth {
+    color: #7dcfff;
+}
+
+#bluetooth.disabled,
+#bluetooth.off {
+    color: #565f89;
+}
+
+#network {
+    color: #9ece6a;
+}
+
+#network.disconnected {
     color: #f7768e;
-    padding: 0 12px 0 8px;
-    font-family: "JetBrainsMono Nerd Font", monospace;
-    font-size: 16px;
 }
 
-#custom-power:hover,
-.modules-right #custom-power:hover {
-    color: #ff9e64;
+#pulseaudio {
+    color: #bb9af7;
+}
+
+#pulseaudio.muted {
+    color: #f7768e;
+    background-color: rgba(247, 118, 142, 0.12);
+}
+
+#custom-btop {
+    color: #e0af68;
+}
+
+#custom-power {
+    color: #f7768e;
+    padding-right: 14px;
+}
+
+tooltip {
+    background-color: #1a1b26;
+    border: 1px solid #7aa2f7;
+    border-radius: 8px;
+}
+
+tooltip label {
+    color: #c0caf5;
 }

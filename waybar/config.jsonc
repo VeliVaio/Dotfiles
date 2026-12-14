@@ -55,18 +55,18 @@
         "format": "\udb80\udcaf",
         "format-connected": "\udb80\udcaf {device_alias}",
         "format-disabled": "\udb80\udcb2",
-        "on-click": "blueman-manager"
+        "on-click": "pkill -x blueman-manager || (hyprctl dispatch submap popup_close && blueman-manager && hyprctl dispatch submap reset)"
     },
     "network": {
         "format-ethernet": "\udb80\ude00",
         "format-wifi": "\udb82\udd28",
         "format-disconnected": "\udb82\udd2d",
-        "on-click": "nm-connection-editor"
+        "on-click": "pkill -x nm-connection-editor || (hyprctl dispatch submap popup_close && nm-connection-editor && hyprctl dispatch submap reset)"
     },
     "pulseaudio": {
         "format": "\udb81\udd7e {volume}%",
         "format-muted": "\udb81\udf5f mute",
-        "on-click": "pkill -x pavucontrol || (hyprctl dispatch submap pavucontrol_close && pavucontrol && hyprctl dispatch submap reset)",
+        "on-click": "pkill -x pavucontrol || (hyprctl dispatch submap popup_close && pavucontrol && hyprctl dispatch submap reset)",
         "on-click-middle": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
     },
     "custom/btop": {
