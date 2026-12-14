@@ -1,7 +1,7 @@
 * {
-    font-family: "JetBrainsMono Nerd Font", "Symbols Nerd Font", monospace;
+    font-family: "JetBrainsMono Nerd Font", "Symbols Nerd Font", sans-serif;
     font-size: 13px;
-    font-weight: bold;
+    font-weight: 600;
     border: none;
     border-radius: 0;
     min-height: 0;
@@ -11,65 +11,66 @@ window#waybar {
     background-color: rgba(26, 27, 38, 0.92);
     color: #c0caf5;
     border: 1px solid #414868;
-    border-radius: 10px;
+    border-radius: 12px;
 }
 
 #custom-wofi,
 #workspaces,
-#tray,
-#bluetooth,
-#network,
 #pulseaudio,
-#custom-btop,
+#network,
+#bluetooth,
+#cpu,
+#memory,
+#clock,
 #custom-power {
-    padding: 0 6px;
-    margin: 3px 1px;
-    border-radius: 7px;
-    background-color: transparent;
-    color: #c0caf5;
+    padding: 0 8px;
+    margin: 3px 2px;
+    border-radius: 8px;
+    background-color: rgba(36, 40, 59, 0.85);
     transition: background-color 0.15s ease, color 0.15s ease;
-}
-
-#custom-wofi:hover,
-#bluetooth:hover,
-#network:hover,
-#pulseaudio:hover,
-#custom-btop:hover,
-#custom-power:hover {
-    background-color: #292e42;
 }
 
 #custom-wofi {
     color: #7aa2f7;
-    padding-left: 8px;
+    padding: 0 10px;
 }
 
+#custom-wofi:hover,
+#pulseaudio:hover,
+#network:hover,
+#bluetooth:hover,
+#custom-power:hover {
+    background-color: #292e42;
+}
+
+/* Niet-actief en bezet (bevat een window) -> Tokyo Night groen */
 #workspaces button {
-    padding: 0 2px;
-    color: #565f89;
+    padding: 0 4px;
+    color: #9ece6a;
     background: transparent;
 }
 
-#workspaces button.occupied {
-    color: #9ece6a;
+/* Niet-actief en leeg -> Tokyo Night grijs */
+#workspaces button.empty {
+    color: #565f89;
 }
 
+/* Actieve workspace -> Tokyo Night magenta */
 #workspaces button.active {
     color: #bb9af7;
 }
 
 #workspaces button:hover {
     color: #c0caf5;
-    background: #292e42;
+    background-color: #292e42;
     border-radius: 6px;
 }
 
-#bluetooth {
+#pulseaudio {
     color: #7dcfff;
 }
 
-#bluetooth.disabled,
-#bluetooth.off {
+#pulseaudio.muted {
     color: #565f89;
 }
 
@@ -81,30 +82,28 @@ window#waybar {
     color: #f7768e;
 }
 
-#pulseaudio {
+#bluetooth {
+    color: #7aa2f7;
+}
+
+#bluetooth.disabled,
+#bluetooth.off {
+    color: #565f89;
+}
+
+#cpu {
+    color: #e0af68;
+}
+
+#memory {
     color: #bb9af7;
 }
 
-#pulseaudio.muted {
-    color: #f7768e;
-    background-color: rgba(247, 118, 142, 0.12);
-}
-
-#custom-btop {
-    color: #e0af68;
+#clock {
+    color: #c0caf5;
 }
 
 #custom-power {
     color: #f7768e;
-    padding-right: 8px;
-}
-
-tooltip {
-    background-color: #1a1b26;
-    border: 1px solid #7aa2f7;
-    border-radius: 8px;
-}
-
-tooltip label {
-    color: #c0caf5;
+    padding-right: 10px;
 }

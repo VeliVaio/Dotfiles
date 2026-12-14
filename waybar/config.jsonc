@@ -1,11 +1,10 @@
 {
+    "width": 1920,
     "layer": "top",
     "position": "top",
-    "height": 30,
-    "margin-top": 10,
-    "margin-left": 977,
-    "margin-right": 977,
-    "spacing": 0,
+    "height": 32,
+    "margin-top": 8,
+    "spacing": 4,
     "modules-left": [
         "custom/wofi"
     ],
@@ -13,70 +12,76 @@
         "hyprland/workspaces"
     ],
     "modules-right": [
-        "tray",
-        "bluetooth",
-        "network",
         "pulseaudio",
-        "custom/btop",
+        "network",
+        "bluetooth",
+        "cpu",
+        "memory",
+        "clock",
         "custom/power"
     ],
     "custom/wofi": {
         "format": "\udb80\udf5c",
         "tooltip": false,
-        "on-click": "pkill wofi || wofi --show drun"
+        "on-click": "hyprctl dispatch exec 'pkill -x fuzzel || fuzzel'"
     },
     "hyprland/workspaces": {
         "format": "{icon}",
-        "format-icons": {
-            "active": "\u25cf",
-            "occupied": "\u25cb",
-            "empty": "\u25cb",
-            "default": "\u25cb"
-        },
         "on-click": "activate",
         "persistent-workspaces": {
-            "1": [],
-            "2": [],
-            "3": [],
-            "4": [],
-            "5": [],
-            "6": [],
-            "7": [],
-            "8": [],
-            "9": [],
-            "10": []
+            "*": 10
+        },
+        "format-icons": {
+            "active": "\u25cf",
+            "default": "\u25cb",
+            "empty": "\u25cb"
         }
     },
-    "tray": {
-        "icon-size": 16,
-        "spacing": 4
-    },
-    "bluetooth": {
-        "format": "\udb80\udcaf",
-        "format-connected": "\udb80\udcaf {device_alias}",
-        "format-disabled": "\udb80\udcb2",
-        "on-click": "pkill -x blueman-manager || (hyprctl dispatch submap popup_close && blueman-manager && hyprctl dispatch submap reset)"
+    "pulseaudio": {
+        "format": "{icon} {volume}%",
+        "format-muted": "\udb81\udd81 muted",
+        "format-icons": {
+            "default": [
+                "\uf026",
+                "\uf027",
+                "\uf028"
+            ]
+        },
+        "on-click": "pavucontrol",
+        "on-click-middle": "pactl set-sink-mute @DEFAULT_SINK@ toggle",
+        "scroll-step": 5
     },
     "network": {
-        "format-ethernet": "\udb80\ude00",
-        "format-wifi": "\udb82\udd28",
-        "format-disconnected": "\udb82\udd2d",
-        "on-click": "pkill -x nm-connection-editor || (hyprctl dispatch submap popup_close && nm-connection-editor && hyprctl dispatch submap reset)"
+        "format-wifi": "\uf1eb {signalStrength}%",
+        "format-ethernet": "\udb80\ude00 eth",
+        "format-disconnected": "\udb81\uddaa off",
+        "tooltip-format": "{ifname}: {ipaddr}/{cidr}"
     },
-    "pulseaudio": {
-        "format": "\udb81\udd7e {volume}%",
-        "format-muted": "\udb81\udf5f mute",
-        "on-click": "pkill -x pavucontrol || (hyprctl dispatch submap popup_close && pavucontrol && hyprctl dispatch submap reset)",
-        "on-click-middle": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
+    "bluetooth": {
+        "format": "\uf293",
+        "format-disabled": "\udb80\udcb2",
+        "format-off": "\udb80\udcb2",
+        "tooltip-format": "{controller_alias}\t{controller_address}",
+        "on-click": "hyprctl dispatch exec $HOME/.local/bin/waybar-bluetooth"
     },
-    "custom/btop": {
-        "format": "\udb81\udcc5",
-        "tooltip": "Open btop",
-        "on-click": "cosmic-term -e sh -c 'printf \"\\033]0;btop-float\\007\"; exec btop'"
+    "cpu": {
+        "format": "\uf4bc {usage}%",
+        "interval": 3,
+        "on-click": "cosmic-term -e btop"
+    },
+    "memory": {
+        "format": "\uefc5 {percentage}%",
+        "interval": 5,
+        "on-click": "cosmic-term -e btop"
+    },
+    "clock": {
+        "format": "\uf017 {:%H:%M}",
+        "format-alt": "\uf073 {:%d-%m-%Y %H:%M}",
+        "tooltip": true
     },
     "custom/power": {
-        "format": "\uf011",
+        "format": "\u23fb",
         "tooltip": false,
-        "on-click": "/home/vaio/.local/bin/waybar-power"
+        "on-click": "hyprctl dispatch exec $HOME/.local/bin/waybar-power"
     }
 }
