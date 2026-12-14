@@ -1,9 +1,1 @@
-width=520
-height=360
-location=center
-show=drun
-prompt=Zoek...
-allow_images=true
-image_size=20
-insensitive=true
-hide_scroll=true
+/home/vaio/Dotfiles/wofi/config
