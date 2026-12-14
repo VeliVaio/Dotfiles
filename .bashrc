@@ -150,3 +150,15 @@ alias -- -='cd -'
 alias ls='eza --icons --group-directories-first'
 alias ll='eza -la --icons --group-directories-first --git'
 alias lt='eza --tree --level=2 --icons'
+
+# Systeemupdate shortcut (apt + flatpak indien aanwezig)
+sysup() {
+    sudo apt update && sudo apt upgrade -y && sudo apt autoremove -y
+    command -v flatpak >/dev/null && flatpak update -y
+}
+
+# Systeemupdate shortcut (apt + flatpak indien aanwezig)
+sysup() {
+    sudo apt update && sudo apt upgrade -y && sudo apt autoremove -y
+    command -v flatpak >/dev/null && flatpak update -y
+}
