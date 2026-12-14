@@ -57,16 +57,16 @@ if [ -n "$force_color_prompt" ]; then
 fi
 
 if [ "$color_prompt" = yes ]; then
-    PS1='${debian_chroot:+($debian_chroot)}\[\033[01;32m\]\u@\h\[\033[00m\]:\[\033[01;34m\]\w\[\033[00m\]\$ '
+    PS1='${debian_chroot:+($debian_chroot)}\[\033[01;32m\]veli@vaio\[\033[00m\]:\[\033[01;34m\]\w\[\033[00m\]\$ '
 else
-    PS1='${debian_chroot:+($debian_chroot)}\u@\h:\w\$ '
+    PS1='${debian_chroot:+($debian_chroot)}veli@vaio:\w\$ '
 fi
 unset color_prompt force_color_prompt
 
 # If this is an xterm set the title to user@host:dir
 case "$TERM" in
 xterm*|rxvt*)
-    PS1="\[\e]0;${debian_chroot:+($debian_chroot)}\u@\h: \w\a\]$PS1"
+    PS1="\[\e]0;${debian_chroot:+($debian_chroot)}veli@vaio: \w\a\]$PS1"
     ;;
 *)
     ;;
@@ -135,4 +135,4 @@ __ps1_end_cap() {
   git rev-parse --is-inside-work-tree >/dev/null 2>&1 || printf "\033[38;2;65;72;104m\033[0m"
 }
 
-PS1='\[\e]0;\u@\h: \w\a\]\n\[\033[38;2;122;162;247m\]╭─\[\033[38;2;122;162;247m\]\[\033[48;2;122;162;247;38;2;26;27;38m\] \u@\h \[\033[48;2;65;72;104;38;2;122;162;247m\]\[\033[48;2;65;72;104;38;2;192;202;245m\] \w \[\033[0m\]$(__ps1_end_cap)$(__git_ps1_tn)\n\[\033[38;2;122;162;247m\]╰─❯\[\033[0m\] '
+PS1='\[\e]0;veli@vaio: \w\a\]\n\[\033[38;2;122;162;247m\]╭─\[\033[38;2;122;162;247m\]\[\033[48;2;122;162;247;38;2;26;27;38m\] veli@vaio \[\033[48;2;65;72;104;38;2;122;162;247m\]\[\033[48;2;65;72;104;38;2;192;202;245m\] \w \[\033[0m\]$(__ps1_end_cap)$(__git_ps1_tn)\n\[\033[38;2;122;162;247m\]╰─❯\[\033[0m\] '
