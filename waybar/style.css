@@ -51,11 +51,11 @@ window#waybar {
 }
 
 #workspaces button.occupied {
-    color: #a9b1d6;
+    color: #9ece6a;
 }
 
 #workspaces button.active {
-    color: #7aa2f7;
+    color: #bb9af7;
 }
 
 #workspaces button:hover {
