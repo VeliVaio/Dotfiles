@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>~/start</title>
+  <style>
+    :root {
+      --bg: #111113;
+      --box-bg: #17171a;
+      --border: #27272b;
+      --text: #d4d4d8;
+      --muted: #71717a;
+      --accent: #e11d48;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'JetBrains Mono', 'Fira Code', monospace;
+      font-size: 13px;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 540px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Header balk */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      padding: 0 2px;
+    }
+
+    .prompt .user {
+      color: var(--accent);
+      font-weight: bold;
+    }
+
+    .prompt .path {
+      color: var(--text);
+    }
+
+    .datetime {
+      color: var(--muted);
+    }
+
+    /* Zoekbalk */
+    .search-box {
+      background: var(--box-bg);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 10px 14px;
+    }
+
+    .search-box input {
+      width: 100%;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13px;
+    }
+
+    .search-box input::placeholder {
+      color: var(--muted);
+    }
+
+    /* Link kolommen */
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--box-bg);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 14px 16px;
+    }
+
+    .card-title {
+      color: var(--muted);
+      font-size: 11px;
+      letter-spacing: 0.05em;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+    }
+
+    .card ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .card li a {
+      color: var(--text);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      transition: color 0.15s ease;
+    }
+
+    .card li a::before {
+      content: ">";
+      color: var(--muted);
+      margin-right: 8px;
+      transition: color 0.15s ease;
+    }
+
+    .card li a:hover {
+      color: var(--accent);
+    }
+
+    .card li a:hover::before {
+      color: var(--accent);
+    }
+
+    /* Kladblok */
+    .scratchpad {
+      background: var(--box-bg);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 14px 16px;
+    }
+
+    .scratchpad textarea {
+      width: 100%;
+      height: 85px;
+      background: #111113;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 10px;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 12px;
+      resize: vertical;
+      outline: none;
+    }
+
+    .scratchpad textarea::placeholder {
+      color: var(--muted);
+    }
+
+    .scratchpad textarea:focus,
+    .search-box:focus-within {
+      border-color: var(--accent);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="prompt">
+        <span class="user">vaio@pop-os</span>:<span class="path">~/start</span>
+      </div>
+      <div class="datetime" id="date"></div>
+      <div class="datetime" id="clock"></div>
+    </div>
+
+    <form class="search-box" action="https://www.google.com/search" method="GET">
+      <input type="text" name="q" placeholder="Zoek op Google..." autofocus autocomplete="off">
+    </form>
+
+    <div class="grid">
+      <div class="card">
+        <div class="card-title">DEV & LINUX</div>
+        <ul>
+          <li><a href="https://github.com/VeliVaio">GitHub (VeliVaio)</a></li>
+          <li><a href="https://wiki.archlinux.org">Arch Wiki</a></li>
+          <li><a href="https://hyprland.org">Hyprland</a></li>
+          <li><a href="https://reddit.com">Reddit</a></li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-title">MEDIA & DAGELIJKS</div>
+        <ul>
+          <li><a href="https://music.youtube.com">YouTube Music</a></li>
+          <li><a href="https://tweakers.net">Tweakers</a></li>
+          <li><a href="https://web.whatsapp.com">WhatsApp</a></li>
+          <li><a href="https://www.youtube.com">YouTube</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="scratchpad">
+      <div class="card-title">SCRATCHPAD</div>
+      <textarea id="notes" placeholder="Snelle notities (wordt lokaal opgeslagen)..."></textarea>
+    </div>
+  </div>
+
+  <script>
+    // Klok en datum
+    function updateTime() {
+      const now = new Date();
+      const days = ['Zon', 'Maa', 'Din', 'Woe', 'Don', 'Vri', 'Zat'];
+      const months = ['jan', 'feb', 'mrt', 'apr', 'mei', 'jun', 'jul', 'aug', 'sep', 'okt', 'nov', 'dec'];
+      
+      const dayName = days[now.getDay()];
+      const dayNum = now.getDate();
+      const monthName = months[now.getMonth()];
+      document.getElementById('date').textContent = `${dayName} ${dayNum} ${monthName}`;
+
+      const hours = String(now.getHours()).padStart(2, '0');
+      const minutes = String(now.getMinutes()).padStart(2, '0');
+      document.getElementById('clock').textContent = `${hours}:${minutes}`;
+    }
+    updateTime();
+    setInterval(updateTime, 1000);
+
+    // Kladblok opslaan in localStorage
+    const notes = document.getElementById('notes');
+    notes.value = localStorage.getItem('startpage_notes') || '';
+    notes.addEventListener('input', () => {
+      localStorage.setItem('startpage_notes', notes.value);
+    });
+  </script>
+</body>
+</html>
