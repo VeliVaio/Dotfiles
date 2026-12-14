@@ -125,14 +125,14 @@ __git_ps1_tn() {
   branch=$(git symbolic-ref --short HEAD 2>/dev/null || git rev-parse --short HEAD 2>/dev/null)
   [ -z "$branch" ] && return
   if [ -n "$(git status --porcelain 2>/dev/null)" ]; then
-    printf ' \033[38;2;224;175;104mgit:(%s ✗)\033[00m' "$branch"
+    printf "\033[38;2;224;175;104m\033[48;2;224;175;104;38;2;26;27;38m  %s ✗ \033[0;38;2;224;175;104m\033[0m" "$branch"
   else
-    printf ' \033[38;2;158;206;106mgit:(%s ✓)\033[00m' "$branch"
+    printf "\033[38;2;158;206;106m\033[48;2;158;206;106;38;2;26;27;38m  %s ✓ \033[0;38;2;158;206;106m\033[0m" "$branch"
   fi
 }
 
-PS1='\[\e]0;\u@\h: \w\a\]${debian_chroot:+($debian_chroot)}\[\033[38;2;122;162;247m\]\u@\h\[\033[38;2;86;95;137m\]:\[\033[38;2;125;207;255m\]\w\[\033[00m\]$(__git_ps1_tn) \[\033[38;2;187;154;247m\]❯\[\033[00m\] '
+__ps1_end_cap() {
+  git rev-parse --is-inside-work-tree >/dev/null 2>&1 || printf "\033[38;2;65;72;104m\033[0m"
+}
 
-### History search met pijltjestoetsen
-bind '"\e[A": history-search-backward'
-bind '"\e[B": history-search-forward'
+PS1='\[\e]0;\u@\h: \w\a\]\n\[\033[38;2;122;162;247m\]╭─\[\033[38;2;122;162;247m\]\[\033[48;2;122;162;247;38;2;26;27;38m\] \u@\h \[\033[48;2;65;72;104;38;2;122;162;247m\]\[\033[48;2;65;72;104;38;2;192;202;245m\] \w \[\033[0m\]$(__ps1_end_cap)$(__git_ps1_tn)\n\[\033[38;2;122;162;247m\]╰─❯\[\033[0m\] '
