@@ -35,16 +35,68 @@ link_item() {
   ok "Gekoppeld: $dst -> $src"
 }
 
+install_cli_tools() {
+  local packages=(git curl gawk make fzf bat ripgrep zoxide eza)
+  local missing=()
+
+  for pkg in "${packages[@]}"; do
+    if ! dpkg-query -W -f='${Status}' "$pkg" 2>/dev/null | grep -q "install ok installed"; then
+      missing+=("$pkg")
+    fi
+  done
+
+  if ((${#missing[@]} > 0)); then
+    info "CLI-pakketten installeren via apt: ${missing[*]}"
+    sudo apt-get update
+    sudo apt-get install -y "${missing[@]}"
+    ok "CLI-pakketten geïnstalleerd"
+  else
+    ok "Alle CLI-pakketten (fzf, bat, ripgrep, zoxide, eza) al geïnstalleerd"
+  fi
+
+  mkdir -p "$LOCAL_BIN"
+  if command -v batcat >/dev/null 2>&1 && [[ ! -L "$LOCAL_BIN/bat" && ! -e "$LOCAL_BIN/bat" ]]; then
+    ln -s "$(command -v batcat)" "$LOCAL_BIN/bat"
+    ok "Symlink aangemaakt: $LOCAL_BIN/bat -> $(command -v batcat)"
+  fi
+}
+
+install_blesh() {
+  if [[ -f "$HOME/.local/share/blesh/ble.sh" ]]; then
+    ok "ble.sh al geïnstalleerd in ~/.local/share/blesh"
+    return 0
+  fi
+
+  if ! command -v git >/dev/null 2>&1 || ! command -v make >/dev/null 2>&1; then
+    warn "git of make ontbreekt; ble.sh overgeslagen"
+    return 0
+  fi
+
+  info "ble.sh installeren..."
+  local tmp_ble
+  tmp_ble="$(mktemp -d)"
+  git clone --recursive --depth 1 --shallow-submodules \
+    https://github.com/akinomyoga/ble.sh.git "$tmp_ble/ble.sh"
+  make -C "$tmp_ble/ble.sh" install PREFIX="$HOME/.local"
+  rm -rf "$tmp_ble"
+  ok "ble.sh geïnstalleerd in ~/.local"
+}
+
+info "CLI-tools en shell-componenten controleren..."
+install_cli_tools
+install_blesh
+
 info "Dotfiles koppelen vanuit $DOTFILES_DIR..."
 
-# Configuratie en dotfiles
 link_item "$DOTFILES_DIR/.config/waybar" "$HOME/.config/waybar"
 link_item "$DOTFILES_DIR/.config/hypr" "$HOME/.config/hypr"
 link_item "$DOTFILES_DIR/.bashrc" "$HOME/.bashrc"
 link_item "$DOTFILES_DIR/.bash_aliases" "$HOME/.bash_aliases"
+if [[ -f "$DOTFILES_DIR/.blerc" ]]; then
+  link_item "$DOTFILES_DIR/.blerc" "$HOME/.blerc"
+fi
 link_item "$DOTFILES_DIR/wallpapers" "$HOME/Pictures/Wallpapers"
 
-# vfetch koppelen
 if [[ -f "$HOME/Projects/vfetch/vfetch.py" ]]; then
   chmod +x "$HOME/Projects/vfetch/vfetch.py"
   link_item "$HOME/Projects/vfetch/vfetch.py" "$LOCAL_BIN/vfetch"
@@ -55,7 +107,6 @@ else
   warn "Geen vfetch.py gevonden in ~/Projects/vfetch of $DOTFILES_DIR"
 fi
 
-# Basis-status voor GIMP 3.2.2 en ComfyUI
 if command -v gimp >/dev/null 2>&1; then
   ok "GIMP gevonden: $(gimp --version 2>/dev/null | head -n 1)"
 else
@@ -68,7 +119,6 @@ else
   warn "ComfyUI-map niet gevonden op ~/Projects/ComfyUI"
 fi
 
-# Herlaad Waybar indien actief
 if pgrep -x waybar >/dev/null 2>&1; then
   pkill -x waybar || true
   nohup waybar >/dev/null 2>&1 &
@@ -76,3 +126,5 @@ if pgrep -x waybar >/dev/null 2>&1; then
 fi
 
 ok "install.sh voltooid."
+EOF
+chmod +x ~/Dotfiles/install.sh && ~/Dotfiles/install.sh
