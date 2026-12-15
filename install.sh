@@ -1,47 +1,78 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-DOTFILES="$HOME/Dotfiles"
-BACKUP_DIR="$HOME/.dotfiles-backup-$(date +%F_%H-%M-%S)"
+DOTFILES_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+LOCAL_BIN="$HOME/.local/bin"
 
-link_file() {
-    local src="$1"
-    local dst="$2"
-    [ -e "$src" ] || return 0
-    mkdir -p "$(dirname "$dst")"
-    if [ -e "$dst" ] && [ ! -L "$dst" ]; then
-        mkdir -p "$BACKUP_DIR"
-        mv "$dst" "$BACKUP_DIR/"
-    fi
+info()  { printf "\033[38;2;122;162;247m[info]\033[0m %s\n" "$*"; }
+ok()    { printf "\033[38;2;158;206;106m[ok]\033[0m   %s\n" "$*"; }
+warn()  { printf "\033[38;2;224;175;104m[warn]\033[0m %s\n" "$*"; }
+
+link_item() {
+  local src="$1"
+  local dst="$2"
+
+  if [[ ! -e "$src" ]]; then
+    warn "Bron ontbreekt, overgeslagen: $src"
+    return 0
+  fi
+
+  mkdir -p "$(dirname "$dst")"
+
+  if [[ -L "$dst" ]]; then
     ln -sfn "$src" "$dst"
+    ok "Symlink bijgewerkt: $dst -> $src"
+    return 0
+  fi
+
+  if [[ -e "$dst" ]]; then
+    local backup="${dst}.bak.$(date +%Y%m%d%H%M%S)"
+    mv "$dst" "$backup"
+    warn "Bestaand pad verplaatst naar back-up: $backup"
+  fi
+
+  ln -s "$src" "$dst"
+  ok "Gekoppeld: $dst -> $src"
 }
 
-echo "==> Essentiële pakketten installeren..."
-sudo apt update
-sudo apt install -y \
-    eza bat ripgrep fd-find zoxide fzf \
-    mako-notifier libnotify-bin hyprlock hypridle \
-    grim slurp wl-clipboard cliphist \
-    pavucontrol blueman network-manager-gnome
+info "Dotfiles koppelen vanuit $DOTFILES_DIR..."
 
-echo "==> Configuratiebestanden koppelen..."
-link_file "$DOTFILES/.bashrc" "$HOME/.bashrc"
-link_file "$DOTFILES/hypr/hyprland.conf" "$HOME/.config/hypr/hyprland.conf"
-link_file "$DOTFILES/hypr/hyprlock.conf" "$HOME/.config/hypr/hyprlock.conf"
-link_file "$DOTFILES/hypr/hypridle.conf" "$HOME/.config/hypr/hypridle.conf"
-link_file "$DOTFILES/waybar/config.jsonc" "$HOME/.config/waybar/config.jsonc"
-link_file "$DOTFILES/waybar/style.css" "$HOME/.config/waybar/style.css"
-link_file "$DOTFILES/mako/config" "$HOME/.config/mako/config"
-link_file "$DOTFILES/wofi/config" "$HOME/.config/wofi/config"
-link_file "$DOTFILES/wofi/style.css" "$HOME/.config/wofi/style.css"
-link_file "$DOTFILES/nvim/init.lua" "$HOME/.config/nvim/init.lua"
+# Configuratie en dotfiles
+link_item "$DOTFILES_DIR/.config/waybar" "$HOME/.config/waybar"
+link_item "$DOTFILES_DIR/.config/hypr" "$HOME/.config/hypr"
+link_item "$DOTFILES_DIR/.bashrc" "$HOME/.bashrc"
+link_item "$DOTFILES_DIR/.bash_aliases" "$HOME/.bash_aliases"
+link_item "$DOTFILES_DIR/wallpapers" "$HOME/Pictures/Wallpapers"
 
-echo "==> systemd waybar.service maskeren voor COSMIC-compatibiliteit..."
-systemctl --user mask waybar.service >/dev/null 2>&1 || true
-
-echo "==> Donker GTK-voorkeur instellen..."
-if command -v gsettings >/dev/null 2>&1; then
-    gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark' || true
+# vfetch koppelen
+if [[ -f "$HOME/Projects/vfetch/vfetch.py" ]]; then
+  chmod +x "$HOME/Projects/vfetch/vfetch.py"
+  link_item "$HOME/Projects/vfetch/vfetch.py" "$LOCAL_BIN/vfetch"
+elif [[ -f "$DOTFILES_DIR/vfetch.py" ]]; then
+  chmod +x "$DOTFILES_DIR/vfetch.py"
+  link_item "$DOTFILES_DIR/vfetch.py" "$LOCAL_BIN/vfetch"
+else
+  warn "Geen vfetch.py gevonden in ~/Projects/vfetch of $DOTFILES_DIR"
 fi
 
-echo "==> Klaar! Back-up (indien nodig) staat in: $BACKUP_DIR"
+# Basis-status voor GIMP 3.2.2 en ComfyUI
+if command -v gimp >/dev/null 2>&1; then
+  ok "GIMP gevonden: $(gimp --version 2>/dev/null | head -n 1)"
+else
+  warn "GIMP niet gevonden in PATH"
+fi
+
+if [[ -d "$HOME/Projects/ComfyUI" ]]; then
+  ok "ComfyUI-map aanwezig: $HOME/Projects/ComfyUI"
+else
+  warn "ComfyUI-map niet gevonden op ~/Projects/ComfyUI"
+fi
+
+# Herlaad Waybar indien actief
+if pgrep -x waybar >/dev/null 2>&1; then
+  pkill -x waybar || true
+  nohup waybar >/dev/null 2>&1 &
+  ok "Waybar herstart"
+fi
+
+ok "install.sh voltooid."
