@@ -183,6 +183,7 @@ if [[ -f "$DOTFILES_DIR/.blerc" ]]; then
   link_item "$DOTFILES_DIR/.blerc" "$HOME/.blerc"
 fi
 link_item "$DOTFILES_DIR/wallpapers" "$HOME/Pictures/Wallpapers"
+link_item "$DOTFILES_DIR/.local/share/icons" "$HOME/.local/share/icons"
 
 for cfg in waybar hypr foot fuzzel cosmic pipewire wireplumber; do
   if [[ -d "$DOTFILES_DIR/.config/$cfg" ]]; then
@@ -192,7 +193,7 @@ for cfg in waybar hypr foot fuzzel cosmic pipewire wireplumber; do
   fi
 done
 
-for single_cfg in mako nvim; do
+for single_cfg in mako nvim wofi; do
   if [[ -d "$DOTFILES_DIR/$single_cfg" ]]; then
     link_item "$DOTFILES_DIR/$single_cfg" "$HOME/.config/$single_cfg"
   fi

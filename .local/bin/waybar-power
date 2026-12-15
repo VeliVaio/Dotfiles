@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+if pgrep -x fuzzel >/dev/null; then
+    pkill -x fuzzel
+    exit 0
+fi
+
+choice=$(printf "󰍃 Logout\n󰜉 Reboot\n󰐥 Shutdown\n" | fuzzel --dmenu -p "Power ❯ " --lines=3 --width=24)
+[ -z "$choice" ] && exit 0
+
+case "$choice" in
+    *"Logout")
+        hyprctl dispatch exit
+        ;;
+    *"Reboot")
+        systemctl reboot
+        ;;
+    *"Shutdown")
+        systemctl poweroff
+        ;;
+esac

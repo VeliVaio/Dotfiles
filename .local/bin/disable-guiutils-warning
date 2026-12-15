@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+CONF="${XDG_CONFIG_HOME:-$HOME/.config}/hypr/hyprland.conf"
+KEY="disable_hyprland_guiutils_check"
+LINE="    ${KEY} = true"
+
+[ -f "$CONF" ] || { echo "Config niet gevonden: $CONF" >&2; exit 1; }
+
+if grep -qE "^\s*${KEY}\s*=" "$CONF"; then
+    sed -i -E "s|^(\s*${KEY}\s*=).*|\1 true|" "$CONF"
+elif grep -qE "^\s*misc\s*\{" "$CONF"; then
+    sed -i -E "/^\s*misc\s*\{/a ${LINE}" "$CONF"
+else
+    printf '\nmisc {\n%s\n}\n' "$LINE" >> "$CONF"
+fi
+
+hyprctl keyword "misc:${KEY}" true >/dev/null
+echo "Melding uitgezet in $CONF en direct toegepast."

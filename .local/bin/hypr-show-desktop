@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+ACTIVE_WS=$(hyprctl activeworkspace -j | jq -r '.id')
+STATE_FILE="/tmp/hypr-desktop-ws-${ACTIVE_WS}"
+
+WINDOWS=$(hyprctl clients -j | jq -r --arg ws "$ACTIVE_WS" '
+  [ .[] | select(.workspace.id == ($ws | tonumber)) ]
+  | sort_by(.at[0], .at[1])
+  | .[].address
+')
+
+if [ -n "$WINDOWS" ]; then
+    mapfile -t WIN_ARR <<< "$WINDOWS"
+    if [ "${#WIN_ARR[@]}" -eq 3 ]; then
+        ORDERED=("${WIN_ARR[1]}" "${WIN_ARR[2]}" "${WIN_ARR[0]}")
+    elif [ "${#WIN_ARR[@]}" -eq 2 ]; then
+        ORDERED=("${WIN_ARR[1]}" "${WIN_ARR[0]}")
+    else
+        ORDERED=("${WIN_ARR[@]}")
+    fi
+
+    printf "%s\n" "${ORDERED[@]}" > "$STATE_FILE"
+    for addr in "${ORDERED[@]}"; do
+        hyprctl dispatch movetoworkspacesilent "special:desktop,address:$addr" >/dev/null
+    done
+elif [ -f "$STATE_FILE" ]; then
+    while IFS= read -r addr; do
+        [ -n "$addr" ] && hyprctl dispatch movetoworkspacesilent "$ACTIVE_WS,address:$addr" >/dev/null
+    done < "$STATE_FILE"
+    rm -f "$STATE_FILE"
+fi

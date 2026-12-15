@@ -1,0 +1,43 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+TARGET_DEV="${1:-/dev/sdc}"
+ISO_PATH="${2:-}"
+
+if [ -z "$ISO_PATH" ]; then
+    ISO_PATH=$(find "$HOME/Downloads" -maxdepth 1 -type f -iname "*pop*.iso" -printf '%T@ %p\n' 2>/dev/null | sort -nr | head -n 1 | cut -d' ' -f2-)
+    if [ -z "$ISO_PATH" ]; then
+        ISO_PATH=$(find "$HOME/Downloads" -maxdepth 1 -type f -iname "*.iso" -printf '%T@ %p\n' 2>/dev/null | sort -nr | head -n 1 | cut -d' ' -f2-)
+    fi
+fi
+
+if [ -z "${ISO_PATH:-}" ] || [ ! -f "$ISO_PATH" ]; then
+    echo "Fout: geen .iso-bestand gevonden in $HOME/Downloads." >&2
+    exit 1
+fi
+
+if [ ! -b "$TARGET_DEV" ]; then
+    echo "Fout: blokapparaat $TARGET_DEV bestaat niet." >&2
+    exit 1
+fi
+
+echo "Bron ISO : $ISO_PATH"
+lsblk -o NAME,SIZE,TRAN,MODEL,MOUNTPOINT "$TARGET_DEV"
+echo ""
+read -r -p "Alles op $TARGET_DEV wordt gewist. Doorgaan? [ja/N]: " CONFIRM
+if [[ "$CONFIRM" != "ja" ]]; then
+    echo "Geannuleerd."
+    exit 0
+fi
+
+for part in "${TARGET_DEV}"*; do
+    if [ "$part" != "$TARGET_DEV" ] && findmnt -rn "$part" >/dev/null 2>&1; then
+        echo "Unmounten van $part..."
+        sudo umount "$part"
+    fi
+done
+
+echo "Schrijven naar $TARGET_DEV..."
+sudo dd if="$ISO_PATH" of="$TARGET_DEV" bs=4M status=progress conv=fsync
+sync
+echo "Klaar: bootable USB geschreven naar $TARGET_DEV."

@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+DEV="/dev/sdc"
+ISO=$(ls -t "$HOME/Downloads"/*.iso 2>/dev/null | head -n 1)
+
+[ -z "$ISO" ] && { echo "Geen .iso gevonden in ~/Downloads"; exit 1; }
+[ ! -b "$DEV" ] && { echo "$DEV bestaat niet"; exit 1; }
+
+echo "ISO   : $ISO"
+echo "Doel  : $DEV"
+read -r -p "Schrijven naar $DEV? [j/N]: " ans
+[[ "$ans" == "j" ]] || exit 0
+
+sudo umount "${DEV}"* 2>/dev/null || true
+sudo dd if="$ISO" of="$DEV" bs=4M status=progress conv=fsync
+sync
+echo "Klaar."
