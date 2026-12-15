@@ -127,3 +127,8 @@ window#waybar {
     background-color: #f7768e;
     border-radius: 6px;
 }
+
+#clock {
+  color: #9ece6a;
+  font-weight: 700;
+}

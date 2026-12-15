@@ -6,7 +6,7 @@
   "margin-top": 8,
   "spacing": 4,
   "modules-left": [
-    "custom/wofi"
+    "clock"
   ],
   "modules-center": [
     "hyprland/workspaces"
@@ -18,7 +18,6 @@
     "bluetooth",
     "cpu",
     "memory",
-    "clock",
     "custom/power"
   ],
   "custom/wofi": {
