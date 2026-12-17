@@ -13,7 +13,6 @@ PACKAGES=(
   hyprland
   waybar
   fuzzel
-  wofi
   hyprpaper
   kitty
   wl-clipboard
