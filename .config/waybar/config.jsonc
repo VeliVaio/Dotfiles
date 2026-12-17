@@ -47,7 +47,7 @@
         "\uf028"
       ]
     },
-    "on-click": "sh -c 'hyprctl dispatch submap pavu && pavucontrol'",
+    "on-click": "sh -c 'hyprctl dispatch submap pavucontrol_close; pavucontrol'",
     "on-click-middle": "pactl set-sink-mute @DEFAULT_SINK@ toggle",
     "scroll-step": 5
   },
