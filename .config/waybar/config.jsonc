@@ -55,7 +55,8 @@
     "format-wifi": "\uf1eb {signalStrength}%",
     "format-ethernet": "\udb80\ude00 eth",
     "format-disconnected": "\udb81\uddaa off",
-    "tooltip-format": "{ifname}: {ipaddr}/{cidr}"
+    "tooltip-format": "{ifname}: {ipaddr}/{cidr}",
+    "on-click": "~/.local/bin/waybar-net-menu"
   },
   "bluetooth": {
     "format": "\uf293",
