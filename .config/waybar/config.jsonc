@@ -1,1 +1,91 @@
-/home/vaio/Dotfiles/waybar/config.jsonc
+{
+  "width": 1920,
+  "layer": "top",
+  "position": "top",
+  "height": 32,
+  "margin-top": 8,
+  "spacing": 4,
+  "modules-left": [
+    "clock"
+  ],
+  "modules-center": [
+    "hyprland/workspaces"
+  ],
+  "modules-right": [
+    "tray",
+    "pulseaudio",
+    "network",
+    "bluetooth",
+    "cpu",
+    "memory",
+    "custom/power"
+  ],
+  "custom/wofi": {
+    "format": "\udb80\udf5c",
+    "tooltip": false,
+    "on-click": "hyprctl dispatch exec 'pkill -x fuzzel || fuzzel'"
+  },
+  "hyprland/workspaces": {
+    "format": "{icon}",
+    "on-click": "activate",
+    "persistent-workspaces": {
+      "*": 10
+    },
+    "format-icons": {
+      "active": "\u25cf",
+      "default": "\u25cb",
+      "empty": "\u25cb"
+    }
+  },
+  "pulseaudio": {
+    "format": "{icon} {volume}%",
+    "format-muted": "\udb81\udd81 muted",
+    "format-icons": {
+      "default": [
+        "\uf026",
+        "\uf027",
+        "\uf028"
+      ]
+    },
+    "on-click": "sh -c 'hyprctl dispatch submap pavu && pavucontrol'",
+    "on-click-middle": "pactl set-sink-mute @DEFAULT_SINK@ toggle",
+    "scroll-step": 5
+  },
+  "network": {
+    "format-wifi": "\uf1eb {signalStrength}%",
+    "format-ethernet": "\udb80\ude00 eth",
+    "format-disconnected": "\udb81\uddaa off",
+    "tooltip-format": "{ifname}: {ipaddr}/{cidr}"
+  },
+  "bluetooth": {
+    "format": "\uf293",
+    "format-disabled": "\udb80\udcb2",
+    "format-off": "\udb80\udcb2",
+    "tooltip-format": "{controller_alias}\t{controller_address}",
+    "on-click": "hyprctl dispatch exec $HOME/.local/bin/waybar-bluetooth"
+  },
+  "cpu": {
+    "format": "\uf4bc {usage}%",
+    "interval": 3,
+    "on-click": "$HOME/.local/bin/waybar-btop"
+  },
+  "memory": {
+    "format": "\uefc5 {percentage}%",
+    "interval": 5,
+    "on-click": "$HOME/.local/bin/waybar-btop"
+  },
+  "clock": {
+    "format": "\uf017 {:%H:%M}",
+    "format-alt": "\uf073 {:%d-%m-%Y %H:%M}",
+    "tooltip": true
+  },
+  "custom/power": {
+    "format": "\u23fb",
+    "tooltip": false,
+    "on-click": "hyprctl dispatch exec $HOME/.local/bin/waybar-power"
+  },
+  "tray": {
+    "icon-size": 16,
+    "spacing": 8
+  }
+}
