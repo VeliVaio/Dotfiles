@@ -13,27 +13,33 @@ PACKAGES=(
   hyprland
   waybar
   fuzzel
+  wofi
   hyprpaper
   kitty
   wl-clipboard
+  cliphist
   grim
   slurp
+  swappy
+  libnotify-bin
   brightnessctl
   pamixer
   playerctl
+  flatpak
   git
   curl
   python3
   neovim
+  ripgrep
   btop
   unzip
 )
 
 if command -v apt >/dev/null 2>&1; then
-  info "Basispakketten en terminal tools installeren via apt..."
+  info "Basispakketten, shortcut-apps en terminal tools installeren via apt..."
   sudo apt update
   sudo apt install -y "${PACKAGES[@]}"
-  ok "Alle pakketten geïnstalleerd."
+  ok "Alle apt-pakketten geïnstalleerd."
 fi
 
 link_item() {
@@ -63,7 +69,7 @@ link_item() {
   ok "Gekoppeld: $dst -> $src"
 }
 
-# 2. Configuraties en dotfiles koppelen
+# 2. Configuraties, scripts en dotfiles koppelen
 info "Dotfiles koppelen vanuit $DOTFILES_DIR..."
 link_item "$DOTFILES_DIR/.config/waybar" "$HOME/.config/waybar"
 link_item "$DOTFILES_DIR/.config/hypr" "$HOME/.config/hypr"
@@ -71,6 +77,18 @@ link_item "$DOTFILES_DIR/.config/fuzzel" "$HOME/.config/fuzzel"
 link_item "$DOTFILES_DIR/.bashrc" "$HOME/.bashrc"
 link_item "$DOTFILES_DIR/.bash_aliases" "$HOME/.bash_aliases"
 link_item "$DOTFILES_DIR/wallpapers" "$HOME/Pictures/Wallpapers"
+mkdir -p "$HOME/Pictures/Screenshots"
+
+# Eigen scripts in ~/.local/bin koppelen indien aanwezig in ~/Dotfiles
+for script_name in hypr-show-desktop wofi-wallpaper; do
+  if [[ -f "$DOTFILES_DIR/.local/bin/$script_name" ]]; then
+    chmod +x "$DOTFILES_DIR/.local/bin/$script_name"
+    link_item "$DOTFILES_DIR/.local/bin/$script_name" "$LOCAL_BIN/$script_name"
+  elif [[ -f "$DOTFILES_DIR/$script_name" ]]; then
+    chmod +x "$DOTFILES_DIR/$script_name"
+    link_item "$DOTFILES_DIR/$script_name" "$LOCAL_BIN/$script_name"
+  fi
+done
 
 # 3. vfetch ophalen en koppelen
 if [[ ! -d "$HOME/Projects/vfetch" ]]; then
