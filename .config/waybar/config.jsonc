@@ -17,6 +17,7 @@
     "network",
     "bluetooth",
     "cpu",
+    "custom/gpu",
     "memory",
     "custom/power"
   ],
@@ -50,6 +51,13 @@
     "on-click": "sh -c 'hyprctl dispatch submap pavucontrol_close; pavucontrol'",
     "on-click-middle": "pactl set-sink-mute @DEFAULT_SINK@ toggle",
     "scroll-step": 5
+  },
+  "custom/gpu": {
+    "exec": "/home/vaio/.local/bin/waybar-gpu",
+    "return-type": "json",
+    "interval": 2,
+    "tooltip": true,
+    "on-click": "~/.local/bin/waybar-btop"
   },
   "network": {
     "format-wifi": "\uf1eb {signalStrength}%",

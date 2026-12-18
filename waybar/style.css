@@ -21,6 +21,7 @@ window#waybar {
 #bluetooth,
 #cpu,
 #memory,
+#custom-gpu,
 #clock,
 #custom-power {
     padding: 0 8px;
@@ -131,4 +132,9 @@ window#waybar {
 #clock {
   color: #9ece6a;
   font-weight: 700;
+}
+
+#custom-gpu {
+    color: #9ece6a;
+    min-width: 62px;
 }
