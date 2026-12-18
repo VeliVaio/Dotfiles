@@ -19,6 +19,7 @@ window#waybar {
 #pulseaudio,
 #network,
 #bluetooth,
+#custom-bluetooth,
 #cpu,
 #memory,
 #custom-gpu,
@@ -39,7 +40,8 @@ window#waybar {
 #custom-wofi:hover,
 #pulseaudio:hover,
 #network:hover,
-#bluetooth:hover,
+#bluetooth,
+#custom-bluetooth:hover,
 #custom-power:hover {
     background-color: #292e42;
 }
@@ -83,12 +85,15 @@ window#waybar {
     color: #f7768e;
 }
 
-#bluetooth {
+#bluetooth,
+#custom-bluetooth {
     color: #7aa2f7;
 }
 
-#bluetooth.disabled,
-#bluetooth.off {
+#bluetooth,
+#custom-bluetooth.disabled,
+#bluetooth,
+#custom-bluetooth.off {
     color: #565f89;
 }
 

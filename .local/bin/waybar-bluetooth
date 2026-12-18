@@ -1,39 +1,30 @@
 #!/usr/bin/env bash
-if pgrep -x fuzzel >/dev/null; then
-    pkill -x fuzzel
-    exit 0
+set -u
+
+powered=$(bluetoothctl show 2>/dev/null | awk '/Powered:/ {print $2}')
+if [ "$powered" != "yes" ]; then
+  printf '{"text":"󰂲 off","tooltip":"Bluetooth uit\\nKlik om te openen"}\n'
+  exit 0
 fi
 
-power_state=$(bluetoothctl show | awk '/Powered:/ {print $2}')
-if [ "$power_state" = "yes" ]; then
-    toggle_label="󰂲 Bluetooth uitzetten"
+mapfile -t connected < <(bluetoothctl devices Connected 2>/dev/null | sed 's/^Device //')
+mapfile -t paired < <(bluetoothctl devices Paired 2>/dev/null | sed 's/^Device //')
+
+if [ "${#connected[@]}" -gt 0 ]; then
+  names=()
+  lines=()
+  for entry in "${connected[@]}"; do
+    mac="${entry%% *}"
+    name="${entry#* }"
+    names+=("$name")
+    lines+=("Actief: $name ($mac)")
+  done
+  label="${names[0]}"
+  [ "${#names[@]}" -gt 1 ] && label="$label +$((${#names[@]}-1))"
+  tooltip=$(printf '%s\n' "${lines[@]}" | sed ':a;N;$!ba;s/\n/\\n/g')
+  printf '{"text":"󰂱 %s","tooltip":"%s"}\n' "$label" "$tooltip"
 else
-    toggle_label=" Bluetooth aanzetten"
+  count="${#paired[@]}"
+  tooltip="Geen actieve verbinding\\nGekoppeld/beschikbaar: $count\\nKlik voor menu"
+  printf '{"text":"󰂯 %s","tooltip":"%s"}\n' "$count" "$tooltip"
 fi
-
-devices=$(bluetoothctl devices | while read -r _ mac name; do
-    [ -n "$mac" ] && echo "$name ($mac)"
-done)
-
-menu=$(printf "%s\n%s" "$toggle_label" "$devices" | sed '/^$/d')
-choice=$(printf "%s\n" "$menu" | fuzzel --dmenu -p "Bluetooth ❯ " --lines=6 --width=34)
-[ -z "$choice" ] && exit 0
-
-case "$choice" in
-    "󰂲 Bluetooth uitzetten")
-        bluetoothctl power off
-        ;;
-    " Bluetooth aanzetten")
-        bluetoothctl power on
-        ;;
-    *)
-        mac=$(printf "%s" "$choice" | sed -n 's/.*(\([^)]*\)).*/\1/p')
-        if [ -n "$mac" ]; then
-            if bluetoothctl info "$mac" | grep -q "Connected: yes"; then
-                bluetoothctl disconnect "$mac"
-            else
-                bluetoothctl connect "$mac"
-            fi
-        fi
-        ;;
-esac

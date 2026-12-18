@@ -15,7 +15,7 @@
     "tray",
     "pulseaudio",
     "network",
-    "bluetooth",
+    "custom/bluetooth",
     "cpu",
     "custom/gpu",
     "memory",
@@ -28,14 +28,21 @@
   },
   "hyprland/workspaces": {
     "format": "{icon}",
-    "on-click": "activate",
     "persistent-workspaces": {
       "*": 10
     },
     "format-icons": {
-      "active": "\u25cf",
-      "default": "\u25cb",
-      "empty": "\u25cb"
+      "1": "󰚩",
+      "2": "󰖟",
+      "3": "󰙯",
+      "4": "󰉋",
+      "5": "󰝚",
+      "6": "",
+      "7": "",
+      "8": "",
+      "9": "",
+      "10": "󰍳",
+      "default": ""
     }
   },
   "pulseaudio": {
@@ -66,12 +73,13 @@
     "tooltip-format": "{ifname}: {ipaddr}/{cidr}",
     "on-click": "~/.local/bin/waybar-net-menu"
   },
-  "bluetooth": {
-    "format": "\uf293",
-    "format-disabled": "\udb80\udcb2",
-    "format-off": "\udb80\udcb2",
-    "tooltip-format": "{controller_alias}\t{controller_address}",
-    "on-click": "hyprctl dispatch exec $HOME/.local/bin/waybar-bluetooth"
+  "custom/bluetooth": {
+    "exec": "/home/vaio/.local/bin/waybar-bluetooth",
+    "return-type": "json",
+    "interval": 3,
+    "tooltip": true,
+    "on-click": "hyprctl dispatch exec /home/vaio/.local/bin/waybar-bt-menu",
+    "on-click-right": "bluetoothctl power toggle"
   },
   "cpu": {
     "format": "\uf4bc {usage}%",
