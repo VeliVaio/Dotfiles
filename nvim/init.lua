@@ -1,1 +1,0 @@
-/home/vaio/Dotfiles/.config/nvim/init.lua
