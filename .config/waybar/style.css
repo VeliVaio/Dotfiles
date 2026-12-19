@@ -143,3 +143,9 @@ window#waybar {
     color: #9ece6a;
     min-width: 48px;
 }
+
+#workspaces button:nth-child(1) label {
+  font-size: 16px;
+  padding: 0;
+  margin: -2px 0;
+}
