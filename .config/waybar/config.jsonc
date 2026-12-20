@@ -1,108 +1,115 @@
 {
-  "width": 1920,
-  "layer": "top",
-  "position": "top",
-  "height": 32,
-  "margin-top": 8,
-  "spacing": 4,
-  "modules-left": [
-    "clock"
-  ],
-  "modules-center": [
-    "hyprland/workspaces"
-  ],
-  "modules-right": [
-    "tray",
-    "pulseaudio",
-    "network",
-    "custom/bluetooth",
-    "cpu",
-    "custom/gpu",
-    "memory",
-    "custom/power"
-  ],
-  "custom/wofi": {
-    "format": "\udb80\udf5c",
-    "tooltip": false,
-    "on-click": "hyprctl dispatch exec 'pkill -x fuzzel || fuzzel'"
-  },
-  "hyprland/workspaces": {
-    "format": "{icon}",
-    "persistent-workspaces": {
-      "*": 10
+    "width": 1920,
+    "layer": "top",
+    "position": "top",
+    "height": 32,
+    "margin-top": 8,
+    "spacing": 4,
+    "modules-left": [
+        "clock"
+    ],
+    "modules-center": [
+        "hyprland/workspaces"
+    ],
+    "modules-right": [
+        "tray",
+        "pulseaudio",
+        "network",
+        "custom/dualsense",
+        "custom/bluetooth",
+        "cpu",
+        "custom/gpu",
+        "memory",
+        "custom/power"
+    ],
+    "custom/wofi": {
+        "format": "󰍜",
+        "tooltip": false,
+        "on-click": "hyprctl dispatch exec 'pkill -x fuzzel || fuzzel'"
     },
-    "format-icons": {
-      "1": "✦",
-      "2": "󰖟",
-      "3": "󰙯",
-      "4": "󰉋",
-      "5": "󰝚",
-      "6": "󰗃",
-      "7": "",
-      "8": "",
-      "9": "",
-      "10": "󰍳",
-      "default": ""
+    "hyprland/workspaces": {
+        "format": "{icon}",
+        "persistent-workspaces": {
+            "*": 10
+        },
+        "format-icons": {
+            "1": "✦",
+            "2": "󰖟",
+            "3": "󰙯",
+            "4": "󰉋",
+            "5": "󰝚",
+            "6": "󰗃",
+            "7": "",
+            "8": "",
+            "9": "",
+            "10": "󰍳",
+            "default": ""
+        }
+    },
+    "pulseaudio": {
+        "format": "{icon} {volume}%",
+        "format-muted": "󰖁 muted",
+        "format-icons": {
+            "default": [
+                "",
+                "",
+                ""
+            ]
+        },
+        "on-click": "sh -c 'hyprctl dispatch submap pavucontrol_close; pavucontrol'",
+        "on-click-middle": "pactl set-sink-mute @DEFAULT_SINK@ toggle",
+        "scroll-step": 5
+    },
+    "custom/gpu": {
+        "exec": "/home/vaio/.local/bin/waybar-gpu",
+        "return-type": "json",
+        "interval": 2,
+        "tooltip": true,
+        "on-click": "~/.local/bin/waybar-btop"
+    },
+    "network": {
+        "format-wifi": " {signalStrength}%",
+        "format-ethernet": "󰈀 eth",
+        "format-disconnected": "󰖪 off",
+        "tooltip-format": "{ifname}: {ipaddr}/{cidr}",
+        "on-click": "~/.local/bin/waybar-net-menu"
+    },
+    "custom/bluetooth": {
+        "exec": "/home/vaio/.local/bin/waybar-bluetooth",
+        "return-type": "json",
+        "interval": 3,
+        "tooltip": true,
+        "on-click": "hyprctl dispatch exec /home/vaio/.local/bin/waybar-bt-menu",
+        "on-click-right": "bluetoothctl power toggle"
+    },
+    "cpu": {
+        "format": " {usage}%",
+        "interval": 3,
+        "on-click": "$HOME/.local/bin/waybar-btop"
+    },
+    "memory": {
+        "format": " {percentage}%",
+        "interval": 5,
+        "on-click": "$HOME/.local/bin/waybar-btop"
+    },
+    "clock": {
+        "format": " {:%H:%M}",
+        "format-alt": " {:%d-%m-%Y %H:%M}",
+        "tooltip": true
+    },
+    "custom/power": {
+        "format": "⏻",
+        "tooltip": false,
+        "on-click": "hyprctl dispatch exec $HOME/.local/bin/waybar-power"
+    },
+    "tray": {
+        "icon-size": 16,
+        "spacing": 8
+    },
+    "custom/dualsense": {
+        "exec": "sh -c 'p=/sys/class/power_supply/ps-controller-battery-e8:47:3a:83:2d:aa; if [ -r \"$p/capacity\" ] && bluetoothctl info E8:47:3A:83:2D:AA 2>/dev/null | /bin/grep -q \"Connected: yes\"; then cap=$(/bin/cat \"$p/capacity\"); st=$(/bin/cat \"$p/status\"); printf \"{\\\"text\\\":\\\"󰊗 %s%%\\\",\\\"tooltip\\\":\\\"DualSense: %s%% (%s)\\\"}\\n\" \"$cap\" \"$cap\" \"$st\"; else printf \"{\\\"text\\\":\\\"\\\"}\\n\"; fi'",
+        "interval": 5,
+        "return-type": "json",
+        "hide-empty-text": true
     }
-  },
-  "pulseaudio": {
-    "format": "{icon} {volume}%",
-    "format-muted": "\udb81\udd81 muted",
-    "format-icons": {
-      "default": [
-        "\uf026",
-        "\uf027",
-        "\uf028"
-      ]
-    },
-    "on-click": "sh -c 'hyprctl dispatch submap pavucontrol_close; pavucontrol'",
-    "on-click-middle": "pactl set-sink-mute @DEFAULT_SINK@ toggle",
-    "scroll-step": 5
-  },
-  "custom/gpu": {
-    "exec": "/home/vaio/.local/bin/waybar-gpu",
-    "return-type": "json",
-    "interval": 2,
-    "tooltip": true,
-    "on-click": "~/.local/bin/waybar-btop"
-  },
-  "network": {
-    "format-wifi": "\uf1eb {signalStrength}%",
-    "format-ethernet": "\udb80\ude00 eth",
-    "format-disconnected": "\udb81\uddaa off",
-    "tooltip-format": "{ifname}: {ipaddr}/{cidr}",
-    "on-click": "~/.local/bin/waybar-net-menu"
-  },
-  "custom/bluetooth": {
-    "exec": "/home/vaio/.local/bin/waybar-bluetooth",
-    "return-type": "json",
-    "interval": 3,
-    "tooltip": true,
-    "on-click": "hyprctl dispatch exec /home/vaio/.local/bin/waybar-bt-menu",
-    "on-click-right": "bluetoothctl power toggle"
-  },
-  "cpu": {
-    "format": "\uf4bc {usage}%",
-    "interval": 3,
-    "on-click": "$HOME/.local/bin/waybar-btop"
-  },
-  "memory": {
-    "format": "\uefc5 {percentage}%",
-    "interval": 5,
-    "on-click": "$HOME/.local/bin/waybar-btop"
-  },
-  "clock": {
-    "format": "\uf017 {:%H:%M}",
-    "format-alt": "\uf073 {:%d-%m-%Y %H:%M}",
-    "tooltip": true
-  },
-  "custom/power": {
-    "format": "\u23fb",
-    "tooltip": false,
-    "on-click": "hyprctl dispatch exec $HOME/.local/bin/waybar-power"
-  },
-  "tray": {
-    "icon-size": 16,
-    "spacing": 8
-  }
 }

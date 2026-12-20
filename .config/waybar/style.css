@@ -20,6 +20,7 @@ window#waybar {
 #network,
 #bluetooth,
 #custom-bluetooth,
+#custom-dualsense,
 #cpu,
 #memory,
 #custom-gpu,
@@ -86,7 +87,8 @@ window#waybar {
 }
 
 #bluetooth,
-#custom-bluetooth {
+#custom-bluetooth,
+#custom-dualsense {
     color: #7aa2f7;
 }
 
