@@ -1,3 +1,5 @@
 [user]
 	name = VeliVaio
 	email = VeliVaio@users.noreply.github.com
+[init]
+	defaultBranch = main
