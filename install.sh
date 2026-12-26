@@ -109,3 +109,8 @@ if pgrep -x waybar >/dev/null 2>&1; then
 fi
 
 ok "Klaar. Start Hyprland of reboot om 1-op-1 verder te werken."
+
+# Hyprland in-window fullscreen toggle script
+mkdir -p "$HOME/.local/bin"
+ln -sf "$HOME/Dotfiles/.local/bin/hypr-toggle-window-max.sh" "$HOME/.local/bin/hypr-toggle-window-max.sh"
+chmod +x "$HOME/Dotfiles/.local/bin/hypr-toggle-window-max.sh"
