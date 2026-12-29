@@ -152,3 +152,15 @@ window#waybar {
   margin: -2px 0;
 }
 
+
+#custom-scuf {
+  padding: 0 10px;
+  margin: 0 4px;
+  border-radius: 999px;
+}
+
+#custom-scuf.connected {
+  background: #2e3440;
+  color: #a3be8c;
+  border: 1px solid #4c566a;
+}
