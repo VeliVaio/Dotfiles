@@ -95,7 +95,8 @@
     "clock": {
         "format": " {:%H:%M}",
         "format-alt": " {:%d-%m-%Y %H:%M}",
-        "tooltip": true
+        "tooltip": true,
+        "tooltip-format": "{:%A %d-%m-%Y\nWeek %V}"
     },
     "custom/power": {
         "format": "⏻",
