@@ -1,0 +1,46 @@
+#!/usr/bin/env bash
+# Toggle: sluit Wofi als er al een instantie draait
+if pgrep -x fuzzel --dmenu >/dev/null; then
+    pkill -x fuzzel --dmenu
+    exit 0
+fi
+
+# Single-instance check: voorkom meerdere vensters tegelijk
+for pid in $(pgrep -fx "/home/vaio/.local/bin/fuzzel --dmenu-wallpaper"); do
+  [ "$pid" != "$$" ] && exit 0
+done
+
+WALL_DIR="$HOME/Pictures/Wallpapers"
+CACHE_FILE="$HOME/.cache/current_wallpaper"
+
+set_wallpaper() {
+    local img="$1"
+    [ -f "$img" ] || exit 1
+    pgrep -x hyprpaper >/dev/null || { hyprpaper >/dev/null 2>&1 & sleep 0.3; }
+    hyprctl hyprpaper wallpaper ",$img" >/dev/null 2>&1
+    echo "$img" > "$CACHE_FILE"
+}
+
+if [ "$1" = "--restore" ] && [ -f "$CACHE_FILE" ]; then
+    set_wallpaper "$(cat "$CACHE_FILE")"
+    exit 0
+fi
+
+if [ "$1" = "--random" ]; then
+    chosen=$(find "$WALL_DIR" -maxdepth 1 -type f \( -iname "*.jpg" -o -iname "*.jpeg" -o -iname "*.png" -o -iname "*.webp" \) | shuf -n 1)
+else
+    list=$(find "$WALL_DIR" -maxdepth 1 -type f \( -iname "*.jpg" -o -iname "*.jpeg" -o -iname "*.png" -o -iname "*.webp" \) -printf "%f\n" | sort)
+    if [ -z "$list" ]; then
+        echo "Geen wallpapers gevonden in $WALL_DIR" >&2
+        exit 1
+    fi
+    choice=$(printf " Willekeurige wallpaper\n%s" "$list" | awk 'NF' | fuzzel --dmenu --style ~/.config/fuzzel --dmenu/style.css --prompt "Wallpaper")
+    [ -z "$choice" ] && exit 0
+    if [[ "$choice" == *"Willekeurige wallpaper"* ]]; then
+        chosen=$(find "$WALL_DIR" -maxdepth 1 -type f \( -iname "*.jpg" -o -iname "*.jpeg" -o -iname "*.png" -o -iname "*.webp" \) | shuf -n 1)
+    else
+        chosen="$WALL_DIR/$choice"
+    fi
+fi
+
+set_wallpaper "$chosen"

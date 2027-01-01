@@ -1,0 +1,201 @@
+* {
+    font-family: "JetBrainsMono Nerd Font", "Symbols Nerd Font", sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    border: none;
+    border-radius: 0;
+    min-height: 0;
+}
+
+window#waybar {
+    background-color: rgba(26, 27, 38, 0.92);
+    color: #c0caf5;
+    border: 1px solid #414868;
+    border-radius: 12px;
+}
+
+#custom-wofi,
+#workspaces,
+#pulseaudio,
+#network,
+#bluetooth,
+#custom-bluetooth,
+#custom-dualsense,
+#custom-scuf,
+#cpu,
+#memory,
+#custom-gpu,
+#clock,
+#custom-power {
+    padding: 0 8px;
+    margin: 3px 2px;
+    border-radius: 8px;
+    background-color: rgba(36, 40, 59, 0.85);
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+#custom-wofi {
+    color: #7aa2f7;
+    padding: 0 10px;
+}
+
+#custom-wofi:hover,
+#pulseaudio:hover,
+#network:hover,
+#bluetooth,
+#custom-bluetooth:hover,
+#custom-power:hover {
+    background-color: #292e42;
+}
+
+/* Niet-actief en bezet (bevat een window) -> Tokyo Night groen */
+#workspaces button {
+    padding: 0 4px;
+    color: #9ece6a;
+    background: transparent;
+}
+
+/* Niet-actief en leeg -> Tokyo Night grijs */
+#workspaces button.empty {
+    color: #565f89;
+}
+
+/* Actieve workspace -> Tokyo Night magenta */
+#workspaces button.active {
+    color: #bb9af7;
+}
+
+#workspaces button:hover {
+    color: #c0caf5;
+    background-color: #292e42;
+    border-radius: 6px;
+}
+
+#pulseaudio {
+    color: #7dcfff;
+}
+
+#pulseaudio.muted {
+    color: #565f89;
+}
+
+#network {
+    color: #9ece6a;
+}
+
+#network.disconnected {
+    color: #f7768e;
+}
+
+#bluetooth,
+#custom-bluetooth,
+#custom-dualsense {
+    color: #7aa2f7;
+}
+
+#bluetooth,
+#custom-bluetooth.disabled,
+#bluetooth,
+#custom-bluetooth.off {
+    color: #565f89;
+}
+
+#cpu {
+    color: #e0af68;
+}
+
+#memory {
+    color: #bb9af7;
+}
+
+#clock {
+    color: #c0caf5;
+}
+
+#custom-power {
+    color: #f7768e;
+    padding-right: 10px;
+}
+
+/* System Tray - Tokyo Night */
+#tray {
+    background-color: #24283b;
+    color: #c0caf5;
+    border: 1px solid #414868;
+    border-radius: 10px;
+    padding: 0 10px;
+    margin: 4px 4px;
+}
+
+#tray > .passive {
+    -gtk-icon-effect: dim;
+}
+
+#tray > .needs-attention {
+    -gtk-icon-effect: highlight;
+    background-color: #f7768e;
+    border-radius: 6px;
+}
+
+#clock {
+  color: #9ece6a;
+  font-weight: 700;
+}
+
+#custom-gpu {
+    color: #9ece6a;
+    min-width: 48px;
+}
+
+#workspaces button:nth-child(1) label {
+  font-size: 16px;
+  padding: 0;
+  margin: -2px 0;
+}
+
+
+
+
+
+
+#custom-scuf {
+    color: #9ece6a;
+}
+
+#custom-cosmic-updates.updates {
+  background-color: #262936;
+  color: #d8dee9;
+  
+  border-radius: 999px;
+  padding: 2px 10px;
+  margin: 4px 0 4px 6px;
+  
+  
+}
+
+#custom-cosmic-updates.empty {
+  padding: 0;
+  margin: 0;
+  opacity: 0;
+}
+
+
+
+
+
+
+
+
+
+
+/* --- TRANSLUCENT NOBORDER OVERRIDE --- */
+window#waybar,
+window#waybar.hidden,
+window#waybar > box {
+    background: rgba(26, 27, 38, 0.55);
+    background-color: rgba(26, 27, 38, 0.55);
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+}
+/* --- END TRANSLUCENT NOBORDER OVERRIDE --- */
