@@ -1,32 +1,36 @@
 #!/usr/bin/env bash
-# Toggle: sluit Wofi als er al een instantie draait
-if pgrep -x wofi >/dev/null; then
-    pkill -x wofi
+set -u
+
+# Toggle: sluit Fuzzel als er al een instantie draait
+if pgrep -x fuzzel >/dev/null 2>&1; then
+    pkill -x fuzzel
     exit 0
 fi
 
-# Single-instance check: voorkom meerdere vensters tegelijk
-for pid in $(pgrep -fx "/home/vaio/.local/bin/wofi-wallpaper"); do
-  [ "$pid" != "$$" ] && exit 0
+# Single-instance check voor dit script
+for pid in $(pgrep -fx "/home/vaio/Dotfiles/.local/bin/fuzzel-wallpaper" 2>/dev/null || true); do
+    [ "$pid" != "$$" ] && exit 0
 done
 
-WALL_DIR="$HOME/Pictures/Wallpapers"
+WALL_DIR="/home/vaio/Dotfiles/wallpapers"
 CACHE_FILE="$HOME/.cache/current_wallpaper"
 
 set_wallpaper() {
     local img="$1"
     [ -f "$img" ] || exit 1
-    pgrep -x hyprpaper >/dev/null || { hyprpaper >/dev/null 2>&1 & sleep 0.3; }
-    hyprctl hyprpaper wallpaper ",$img" >/dev/null 2>&1
+    pgrep -x hyprpaper >/dev/null 2>&1 || { hyprpaper >/dev/null 2>&1 & sleep 0.4; }
+    hyprctl hyprpaper wallpaper ",$img" >/dev/null 2>&1 || true
     echo "$img" > "$CACHE_FILE"
 }
 
-if [ "$1" = "--restore" ] && [ -f "$CACHE_FILE" ]; then
+arg1="${1:-}"
+
+if [ "$arg1" = "--restore" ] && [ -f "$CACHE_FILE" ]; then
     set_wallpaper "$(cat "$CACHE_FILE")"
     exit 0
 fi
 
-if [ "$1" = "--random" ]; then
+if [ "$arg1" = "--random" ]; then
     chosen=$(find "$WALL_DIR" -maxdepth 1 -type f \( -iname "*.jpg" -o -iname "*.jpeg" -o -iname "*.png" -o -iname "*.webp" \) | shuf -n 1)
 else
     list=$(find "$WALL_DIR" -maxdepth 1 -type f \( -iname "*.jpg" -o -iname "*.jpeg" -o -iname "*.png" -o -iname "*.webp" \) -printf "%f\n" | sort)
@@ -34,7 +38,7 @@ else
         echo "Geen wallpapers gevonden in $WALL_DIR" >&2
         exit 1
     fi
-    choice=$(printf " Willekeurige wallpaper\n%s" "$list" | awk 'NF' | wofi --dmenu --style ~/.config/wofi/style.css --prompt "Wallpaper")
+    choice=$(printf "Willekeurige wallpaper\n%s" "$list" | awk 'NF' | fuzzel --dmenu --prompt "Wallpaper: ")
     [ -z "$choice" ] && exit 0
     if [[ "$choice" == *"Willekeurige wallpaper"* ]]; then
         chosen=$(find "$WALL_DIR" -maxdepth 1 -type f \( -iname "*.jpg" -o -iname "*.jpeg" -o -iname "*.png" -o -iname "*.webp" \) | shuf -n 1)
@@ -43,4 +47,4 @@ else
     fi
 fi
 
-set_wallpaper "$chosen"
+[ -n "${chosen:-}" ] && set_wallpaper "$chosen"
